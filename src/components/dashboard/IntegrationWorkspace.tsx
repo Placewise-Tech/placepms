@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Download, ExternalLink, FileCode2, Folder, GitBranch, KeyRound, Layers3, LayoutDashboard, Link2, RefreshCw, Search, Unplug } from 'lucide-react';
+import { Download, ExternalLink, FileCode2, Folder, GitBranch, KeyRound, Layers3, LayoutDashboard, Link2, Plus, RefreshCw, Search, Unplug } from 'lucide-react';
 import type { DashboardData } from '../../lib/dashboard-data';
 import { safeExternalUrl } from '../../lib/dashboard-data';
 import type { CommitDetail, GitHubStatsPage, InsightItem, Inspection, IntegrationProvider, IntegrationStatus, RepositoryFiles, ResourcePage } from '../../lib/integration-types';
@@ -111,14 +111,20 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
   const inspect = (extra: Record<string, unknown> = {}) => operation('inspect', async () => {
     const result = await request<Inspection>('inspect', extra); if (!mounted.current) return;
     setReport(result); setFiles(null); setCommit(null); setInspector(null); setAnalysisProgress(''); setScreen('analysis'); setSection('0');
-    if (view === 'repositories') await loadSavedRepositories();
+    if (view === 'repositories' && extra.persist !== false) await loadSavedRepositories();
     if (result.branch) setBranch(result.branch);
     document.getElementById('workspace-main')?.scrollTo({ top: 0 });
   });
   const analysisOperation = async (name: string, work: (signal: AbortSignal) => Promise<void>) => { const controller = new AbortController(); analysisAbort.current = controller; await operation(name, () => work(controller.signal)); if (controller.signal.aborted && mounted.current) setAnalysisProgress('Analysis stopped. Loaded results have been kept.'); if (analysisAbort.current === controller) analysisAbort.current = null; };
-  const loadHistory = (all: boolean) => { const initial = report; if (!initial?.github) return; void analysisOperation('history', async signal => {
+  const loadHistory = () => { const initial = report; if (!initial?.github?.nextPage) return; void analysisOperation('history', async signal => {
     let analysis = initial.github!;
-    for (let count = 0; count < (all ? 10 : 1) && analysis.nextPage; count++) { setAnalysisProgress(`Loading history page ${analysis.nextPage}… ${analysis.commits.length} commits retained.`); const next = await request<Inspection>('inspect', { target: initial.repository, branch: analysis.branch, days: analysis.window.days, until: analysis.window.until, page: analysis.nextPage }, signal); if (signal.aborted || !mounted.current) return; if (!next.github) throw new Error('GitHub returned an incomplete analysis. Please refresh and retry.'); analysis = mergeGitHubAnalysis(analysis, next.github); const merged = analysis; setReport(current => current ? { ...current, github: merged, nextPage: merged.nextPage, warnings: [...new Set([...current.warnings, ...next.warnings])] } : current); }
+    setAnalysisProgress(`Loading history page ${analysis.nextPage}… ${analysis.commits.length} commits retained.`);
+    const next = await request<Inspection>('inspect', { target: initial.repository, branch: analysis.branch, days: analysis.window.days, until: analysis.window.until, page: analysis.nextPage, persist: Boolean(initial.savedReportId) }, signal);
+    if (signal.aborted || !mounted.current) return;
+    if (!next.github) throw new Error('GitHub returned an incomplete analysis. Please refresh and retry.');
+    analysis = mergeGitHubAnalysis(analysis, next.github);
+    const merged = analysis;
+    setReport(current => current ? { ...current, github: merged, nextPage: merged.nextPage, warnings: [...new Set([...current.warnings, ...next.warnings])] } : current);
     if (mounted.current && !signal.aborted) setAnalysisProgress(`${analysis.commits.length} unique commits loaded${analysis.nextPage ? '. More history is available.' : '.'}`);
   }); };
   const analyzeChanges = () => { const initial = report; if (!initial?.github) return; void analysisOperation('stats', async signal => {
@@ -160,7 +166,7 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
       setSection('0');
       document.getElementById('workspace-main')?.scrollTo({ top: 0 });
     });
-    const githubOnlyFetch = async () => {
+    const githubOnlyFetch = async (persist = false) => {
       const repository = normalizeGitHubRepository(target);
       if (!repository) {
         setError('Enter a GitHub repository URL or owner/repository.');
@@ -169,7 +175,20 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
       setError('');
       setNotice('');
       setProvider('github');
-      const githubConnection = status.connections.find(item => item.provider === 'github');
+      let githubConnection = status.connections.find(item => item.provider === 'github');
+      if (repositoryScope !== 'public') {
+        try {
+          setBusy('credential');
+          const currentStatus = await workspaceRequest<IntegrationStatus>('integrations', { action: 'status', provider: 'github' });
+          setStatus(currentStatus);
+          githubConnection = currentStatus.connections.find(item => item.provider === 'github');
+        } catch (cause) {
+          setError(errorMessage(cause));
+          return;
+        } finally {
+          setBusy('');
+        }
+      }
       if (repositoryScope === 'public-private' && !githubConnection) {
         setError('Connect a GitHub account in Integrations to fetch private repositories.');
         return;
@@ -180,7 +199,7 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
           ? githubConnection!.mode
           : githubConnection?.mode || 'public';
       setAccess(accessMode);
-      await inspect({ target: repository, access: accessMode });
+      await inspect({ target: repository, access: accessMode, provider: 'github', persist });
     };
     const repositoryPlaceholder = repositoryScope === 'public'
       ? 'https://github.com/owner/public-repository'
@@ -209,6 +228,12 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
           {busy === 'inspect' ? 'Fetching...' : 'Fetch'}
         </button>
       </form>
+      <div className="repository-hub-detached-add">
+        <button className="dash-button dash-button-primary" type="button" disabled={Boolean(busy)} onClick={() => void githubOnlyFetch(true)}>
+          <Plus size={16} />
+          {busy === 'inspect' ? 'Adding repository…' : 'Add Repository'}
+        </button>
+      </div>
       <div className="repository-hub-added-action">
         <button className="dash-button repository-hub-added-button" type="button" aria-expanded={showSavedRepositories} aria-controls="repository-hub-added-list" disabled={savedRepositoriesLoading} onClick={() => {
           const opening = !showSavedRepositories;

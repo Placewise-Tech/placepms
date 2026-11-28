@@ -487,6 +487,18 @@ body,
   border-radius: 9px;
 }
 
+.repository-hub-detached-add {
+  display: flex;
+  justify-content: flex-start;
+  margin: 14px 0 0;
+  padding: 14px 22px 0;
+  border-top: 1px solid #565254;
+}
+
+.repository-hub-detached-add .dash-button {
+  min-height: 42px;
+}
+
 .repository-hub-added-action {
   display: flex;
   justify-content: flex-end;
@@ -554,6 +566,14 @@ body,
   }
 
   .repository-hub-fetch-button {
+    width: 100%;
+  }
+
+  .repository-hub-detached-add {
+    padding-inline: 16px;
+  }
+
+  .repository-hub-detached-add .dash-button {
     width: 100%;
   }
 

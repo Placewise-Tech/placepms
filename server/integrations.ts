@@ -152,7 +152,14 @@ export function createIntegrationsHandler(env: NodeJS.ProcessEnv = process.env) 
           .select('id,repository,branch,snapshot_at,updated_at,loaded_commits,ai_marked')
           .eq('owner_id', user.id).order('updated_at', { ascending: false }).limit(30);
         databaseError(result.error);
-        jsonResponse(response, { items: result.data || [] }); return;
+        const seen = new Set<string>();
+        const items = (result.data || []).filter(item => {
+          const repository = item.repository.toLowerCase();
+          if (seen.has(repository)) return false;
+          seen.add(repository);
+          return true;
+        });
+        jsonResponse(response, { items }); return;
       }
       if (input.action === 'repositories.get') {
         const reportId = text(input.id);
@@ -181,7 +188,7 @@ export function createIntegrationsHandler(env: NodeJS.ProcessEnv = process.env) 
       }
       if (input.action === 'inspect') {
         const report=provider === 'github' ? await inspectGitHub(input,credential) : await inspectDesign(provider,input,credential!);
-        if (report.github) {
+        if (report.github && input.persist !== false) {
           let projectId: string | null=null;
           if (typeof input.projectId==='string' && input.projectId) {
             const project=await clientForProject(client, input.projectId, report.repository || '');

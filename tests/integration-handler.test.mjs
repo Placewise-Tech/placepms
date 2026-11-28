@@ -11,7 +11,7 @@ const env = { SUPABASE_URL: 'https://workspace-db.example.test', SUPABASE_SECRET
 const jwt = userId => `${Buffer.from('{"alg":"HS256"}').toString('base64url')}.${Buffer.from(JSON.stringify({ sub: userId, session_id: sessionId })).toString('base64url')}.test`;
 
 async function fixture(t) {
-  const connections = new Map(); const states = new Map(); const reports = new Map(); let active = true; let authUnavailable = false; let disconnectOnRefresh = false; let exchanges = 0;
+  const connections = new Map(); const states = new Map(); const reports = new Map(); const savedReports = []; let active = true; let authUnavailable = false; let disconnectOnRefresh = false; let exchanges = 0;
   const providerCalls = [];
   const originalFetch = globalThis.fetch;
   t.mock.method(globalThis, 'fetch', async (input, options = {}) => {
@@ -34,6 +34,10 @@ async function fixture(t) {
     if (url.pathname.endsWith('/claim_workspace_request')) return Response.json(true);
     if (url.pathname.endsWith('/workspace_feature_access')) return Response.json(true);
     if (url.pathname.endsWith('/workspace_claim_token_refresh')) return Response.json(true);
+    if (url.pathname.endsWith('/rpc/workspace_save_repository_report')) {
+      savedReports.push(body.p_payload);
+      return Response.json('44444444-4444-4444-8444-444444444444');
+    }
     if (url.pathname.endsWith('/integration_connections')) {
       if (method === 'POST') { connections.set(`${body.user_id}:${body.provider}`, { id: 'connection-id', ...body }); return Response.json(null, { status: 201 }); }
       const userId = url.searchParams.get('user_id')?.slice(3); const provider = url.searchParams.get('provider')?.slice(3);
@@ -68,8 +72,22 @@ async function fixture(t) {
   t.after(() => new Promise(resolve => server.close(resolve)));
   const url = `http://127.0.0.1:${server.address().port}/api/integrations`;
   const post = (body, userId = owner) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt(userId)}` }, body: JSON.stringify(body) });
-  return { url, post, connections, states, reports, providerCalls, revoke: () => { active = false; }, failAuth: () => { authUnavailable = true; }, disconnectDuringRefresh: () => { disconnectOnRefresh = true; }, exchanges: () => exchanges };
+  return { url, post, connections, states, reports, savedReports, providerCalls, revoke: () => { active = false; }, failAuth: () => { authUnavailable = true; }, disconnectDuringRefresh: () => { disconnectOnRefresh = true; }, exchanges: () => exchanges };
 }
+
+test('GitHub Fetch previews are not saved, while Add Repository persists the owner snapshot', async t => {
+  const app = await fixture(t);
+  const preview = await app.post({ action: 'inspect', provider: 'github', access: 'public', target: 'owner/repository', persist: false });
+  assert.equal(preview.status, 200);
+  assert.equal(app.savedReports.length, 0);
+  assert.equal((await preview.json()).savedReportId, undefined);
+
+  const added = await app.post({ action: 'inspect', provider: 'github', access: 'public', target: 'owner/repository', persist: true });
+  assert.equal(added.status, 200);
+  assert.equal(app.savedReports.length, 1);
+  assert.equal(app.savedReports[0].repository, 'owner/repository');
+  assert.equal((await added.json()).savedReportId, '44444444-4444-4444-8444-444444444444');
+});
 
 test('authenticated token connection encrypts credentials and isolates status/disconnect by user', async t => {
   const app = await fixture(t);
