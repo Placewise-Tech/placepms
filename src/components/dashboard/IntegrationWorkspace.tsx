@@ -13,13 +13,40 @@ import GitHubAIFlag from './GitHubAIFlag';
 
 const labels = { github: 'GitHub', figma: 'Figma', miro: 'Miro' }; const icons = { github: GitBranch, figma: Layers3, miro: LayoutDashboard };
 type AccessMode = 'public' | 'oauth' | 'token';
+interface SavedRepository {
+  id: string;
+  repository: string;
+  branch: string;
+  snapshot_at: string;
+  updated_at: string;
+  loaded_commits: number;
+  ai_marked: number;
+  payload?: Inspection;
+}
 function OutsideLink({ url, label = 'Open' }: { url?: string; label?: string }) { const safe = safeExternalUrl(url); return safe ? <a className="dash-text-link" href={safe} target="_blank" rel="noreferrer">{label}<ExternalLink size={13} /></a> : null; }
+function normalizeGitHubRepository(value: string) {
+  const input = value.trim();
+  if (!input) return null;
+  let path = input;
+  if (/^https?:\/\//i.test(input)) {
+    try {
+      const url = new URL(input);
+      if (!['http:', 'https:'].includes(url.protocol) || url.hostname.toLowerCase() !== 'github.com' || url.username || url.password) return null;
+      path = url.pathname;
+    } catch { return null; }
+  }
+  const [owner, rawRepository] = path.replace(/^\/+/, '').split('/');
+  const repository = rawRepository?.replace(/\.git$/i, '');
+  if (!owner || !repository || ![owner, repository].every(part => /^[A-Za-z0-9_.-]+$/.test(part) && part !== '.' && part !== '..')) return null;
+  return `${owner}/${repository}`;
+}
 
 export default function IntegrationWorkspace({ view, data, onChanged }: { view: string; data: DashboardData; onChanged: () => Promise<void> }) {
   const location = useLocation(); const query = new URLSearchParams(location.search); const connectedProvider = query.get('connected');
   const initialProvider = connectedProvider === 'github' || connectedProvider === 'figma' || connectedProvider === 'miro' ? connectedProvider : view === 'figma' ? 'figma' : view === 'miro' ? 'miro' : 'github';
   const [provider, setProvider] = useState<IntegrationProvider>(initialProvider); const [status, setStatus] = useState<IntegrationStatus>({ connections: [], oauth: { github: false, figma: false, miro: false } });
   const [repositoryScope, setRepositoryScope] = useState<'public' | 'public-private' | 'single'>('public');
+  const [savedRepositories, setSavedRepositories] = useState<SavedRepository[]>([]); const [showSavedRepositories, setShowSavedRepositories] = useState(false); const [savedRepositoriesLoading, setSavedRepositoriesLoading] = useState(false);
   const [accessModes, setAccessModes] = useState<Partial<Record<IntegrationProvider, AccessMode>>>({}); const connection = status.connections.find(item => item.provider === provider); const access = accessModes[provider] || connection?.mode || 'oauth';
   const authorized = Boolean(connection && (provider !== 'github' || connection.mode === access)); const setAccess = (mode: AccessMode) => setAccessModes(current => ({ ...current, [provider]: mode }));
   const [token, setToken] = useState(''); const [target, setTarget] = useState(query.get('target') || ''); const [branch, setBranch] = useState(''); const [days, setDays] = useState('30'); const [parentId, setParentId] = useState(''); const [level, setLevel] = useState('projects');
@@ -28,9 +55,51 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
   const [resourcePage, setResourcePage] = useState(1); const [filePage, setFilePage] = useState(1); const [section, setSection] = useState('0'); const [inspector, setInspector] = useState<'files' | 'commit' | null>(null); const [commitTab, setCommitTab] = useState('diff'); const [selectedFile, setSelectedFile] = useState('');
   const [analysisProgress, setAnalysisProgress] = useState(''); const analysisAbort = useRef<AbortController | null>(null); const mounted = useRef(true);
   const [inspectorTrigger, setInspectorTrigger] = useState<HTMLElement | null>(null);
+  const hasInitialTarget = useRef(Boolean(query.get('target')));
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; analysisAbort.current?.abort(); }; }, []);
   const loadStatus = useCallback(async () => { try { const result = await workspaceRequest<IntegrationStatus>('integrations', { action: 'status' }); if (mounted.current) setStatus(result); } catch (cause) { if (mounted.current) setError(errorMessage(cause)); } }, []);
   useEffect(() => { const timer = setTimeout(() => void loadStatus(), 0); return () => clearTimeout(timer); }, [loadStatus]);
+  const loadSavedRepositories = useCallback(async () => {
+    setSavedRepositoriesLoading(true);
+    try {
+      const result = await workspaceRequest<{ items: SavedRepository[] }>('integrations', { action: 'repositories.list', provider: 'github' });
+      if (mounted.current) setSavedRepositories(result.items);
+      return result.items;
+    } catch (cause) {
+      if (mounted.current) setError(errorMessage(cause));
+      return [];
+    } finally {
+      if (mounted.current) setSavedRepositoriesLoading(false);
+    }
+  }, []);
+  useEffect(() => {
+    if (view !== 'repositories') return;
+    let active = true;
+    void (async () => {
+      setSavedRepositoriesLoading(true);
+      try {
+        const result = await workspaceRequest<{ items: SavedRepository[] }>('integrations', { action: 'repositories.list', provider: 'github' });
+        if (!active) return;
+        setSavedRepositories(result.items);
+        const latest = result.items[0];
+        if (latest && !hasInitialTarget.current) {
+          const saved = await workspaceRequest<SavedRepository>('integrations', { action: 'repositories.get', provider: 'github', id: latest.id });
+          if (!active) return;
+          if (!saved.payload?.github) throw new Error('The saved repository analysis is incomplete.');
+          saved.payload.savedReportId = saved.id;
+          setReport(saved.payload);
+          setTarget(saved.repository);
+          setBranch(saved.branch);
+          setRepositoryScope(saved.payload.github.repository.visibility === 'public' ? 'public' : 'public-private');
+        }
+      } catch (cause) {
+        if (active) setError(errorMessage(cause));
+      } finally {
+        if (active) setSavedRepositoriesLoading(false);
+      }
+    })();
+    return () => { active = false; };
+  }, [view]);
   const connectionKey = connection ? `${connection.mode}:${connection.account}:${connection.updated_at}` : '';
   useEffect(() => {
     if (!connectionKey || provider === 'figma' || access === 'public' || !authorized) return; const controller = new AbortController();
@@ -42,6 +111,7 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
   const inspect = (extra: Record<string, unknown> = {}) => operation('inspect', async () => {
     const result = await request<Inspection>('inspect', extra); if (!mounted.current) return;
     setReport(result); setFiles(null); setCommit(null); setInspector(null); setAnalysisProgress(''); setScreen('analysis'); setSection('0');
+    if (view === 'repositories') await loadSavedRepositories();
     if (result.branch) setBranch(result.branch);
     document.getElementById('workspace-main')?.scrollTo({ top: 0 });
   });
@@ -72,32 +142,51 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
     downloadText(`${provider}-inspection.json`, JSON.stringify(exported, null, 2), 'application/json');
   };
   if (view === 'repositories') {
+    const openSavedRepository = (id: string) => void operation('restore', async () => {
+      const saved = await workspaceRequest<SavedRepository>('integrations', { action: 'repositories.get', provider: 'github', id });
+      if (!saved.payload?.github) throw new Error('The saved repository analysis is incomplete.');
+      const visibility = saved.payload.github.repository.visibility;
+      const savedAccess: AccessMode = visibility === 'public' ? 'public' : status.connections.find(item => item.provider === 'github')?.mode || 'oauth';
+      setProvider('github');
+      setAccessModes(current => ({ ...current, github: savedAccess }));
+      setRepositoryScope(visibility === 'public' ? 'public' : 'public-private');
+      setTarget(saved.repository);
+      setBranch(saved.branch);
+      setReport({ ...saved.payload, savedReportId: saved.id });
+      setFiles(null);
+      setCommit(null);
+      setInspector(null);
+      setShowSavedRepositories(false);
+      setSection('0');
+      document.getElementById('workspace-main')?.scrollTo({ top: 0 });
+    });
     const githubOnlyFetch = async () => {
-      const url = target.trim();
-      if (!/^https?:\/\/github\.com\/[^/\s]+\/[^/\s]+/i.test(url) && !/^[^/\s]+\/[^/\s]+$/.test(url)) {
+      const repository = normalizeGitHubRepository(target);
+      if (!repository) {
         setError('Enter a GitHub repository URL or owner/repository.');
         return;
       }
       setError('');
       setNotice('');
       setProvider('github');
-      const useAuthorizedAccess = repositoryScope === 'public-private' || (repositoryScope === 'single' && authorized);
-      setAccess(useAuthorizedAccess ? 'oauth' : 'public');
-      if (repositoryScope === 'public-private' && !authorized) {
-        if (!status.oauth.github) {
-          setError('GitHub authorization is not configured for this workspace.');
-          return;
-        }
-        try {
-          const result = await workspaceRequest<{ url: string }>('integrations', { action: 'connect-oauth', provider: 'github', access: 'oauth', target: url });
-          window.location.assign(result.url);
-        } catch (cause) {
-          setError(errorMessage(cause));
-        }
+      const githubConnection = status.connections.find(item => item.provider === 'github');
+      if (repositoryScope === 'public-private' && !githubConnection) {
+        setError('Connect a GitHub account in Integrations to fetch private repositories.');
         return;
       }
-      await inspect({ target: url, access: useAuthorizedAccess ? 'oauth' : 'public' });
+      const accessMode: AccessMode = repositoryScope === 'public'
+        ? 'public'
+        : repositoryScope === 'public-private'
+          ? githubConnection!.mode
+          : githubConnection?.mode || 'public';
+      setAccess(accessMode);
+      await inspect({ target: repository, access: accessMode });
     };
+    const repositoryPlaceholder = repositoryScope === 'public'
+      ? 'https://github.com/owner/public-repository'
+      : repositoryScope === 'public-private'
+        ? 'https://github.com/owner/repository (private requires connected GitHub access)'
+        : 'owner/repository';
 
     return <div className="repository-hub">
       {error && <div className="dash-alert dash-alert-error repository-hub-alert" role="alert">{error}</div>}
@@ -112,14 +201,29 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
           </select>
         </label>
         <label className="repository-hub-link">
-          <span>Repository link</span>
-          <input type="text" value={target} onChange={event => setTarget(event.target.value)} placeholder="https://github.com/owner/repository" disabled={busy === 'inspect'} aria-label="GitHub repository URL" />
+          <span>GitHub repository link</span>
+          <input type="text" value={target} onChange={event => setTarget(event.target.value)} placeholder={repositoryPlaceholder} disabled={busy === 'inspect'} aria-label="GitHub repository URL" />
         </label>
         <button className="dash-button dash-button-primary repository-hub-fetch-button" type="submit" disabled={Boolean(busy)}>
           <Search size={16} />
           {busy === 'inspect' ? 'Fetching...' : 'Fetch'}
         </button>
       </form>
+      <div className="repository-hub-added-action">
+        <button className="dash-button repository-hub-added-button" type="button" aria-expanded={showSavedRepositories} aria-controls="repository-hub-added-list" disabled={savedRepositoriesLoading} onClick={() => {
+          const opening = !showSavedRepositories;
+          setShowSavedRepositories(opening);
+          if (opening) void loadSavedRepositories();
+        }}>
+          {savedRepositoriesLoading ? 'Loading repositories…' : `Added repositories (${savedRepositories.length})`}
+        </button>
+      </div>
+      {showSavedRepositories && <section className="repository-hub-added-list" id="repository-hub-added-list" aria-label="Added repositories">
+        {savedRepositories.length ? savedRepositories.map(saved => <button key={saved.id} type="button" className="repository-hub-added-item" disabled={Boolean(busy)} onClick={() => openSavedRepository(saved.id)}>
+          <strong>{saved.repository}</strong>
+          <span>{saved.branch} · {saved.loaded_commits.toLocaleString()} commits · Updated {new Date(saved.updated_at).toLocaleDateString()}</span>
+        </button>) : <p>{savedRepositoriesLoading ? 'Loading saved repositories…' : 'No fetched repositories yet. Fetch a repository to add it here.'}</p>}
+      </section>}
       {report?.github && <section className="repository-hub-result">
         <GitHubRepositoryAnalysis key={`${report.repository}:${report.branch}:${report.github.window.until}`} analysis={report.github} busy={busy} progress={analysisProgress} onCommit={loadCommit} onLoadMore={loadHistory} onAnalyzeChanges={analyzeChanges} onStop={() => analysisAbort.current?.abort()} />
       </section>}

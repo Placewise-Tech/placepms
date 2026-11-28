@@ -487,6 +487,56 @@ body,
   border-radius: 9px;
 }
 
+.repository-hub-added-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.repository-hub-added-button {
+  border-color: var(--wine-red-bright) !important;
+}
+
+.repository-hub-added-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 14px;
+  border: 1px solid #565254;
+  border-radius: 12px;
+  background: var(--wine-black-soft);
+}
+
+.repository-hub-added-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #565254;
+  border-radius: 9px;
+  color: var(--ash-grey-light);
+  background: var(--wine-black);
+  text-align: left;
+  cursor: pointer;
+}
+
+.repository-hub-added-item:hover {
+  border-color: var(--wine-red-bright);
+  background: #211316;
+}
+
+.repository-hub-added-item strong {
+  overflow-wrap: anywhere;
+}
+
+.repository-hub-added-item span,
+.repository-hub-added-list > p {
+  color: var(--ash-grey);
+  font-size: 10px;
+}
+
 .repository-hub-alert {
   margin: 0 0 14px;
 }
@@ -505,5 +555,11 @@ body,
 
   .repository-hub-fetch-button {
     width: 100%;
+  }
+
+  .repository-hub-added-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
   }
 }

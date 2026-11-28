@@ -147,6 +147,23 @@ export function createIntegrationsHandler(env: NodeJS.ProcessEnv = process.env) 
         const pending = await admin.from('integration_oauth_states').delete().eq('user_id', user.id).eq('provider', provider); databaseError(pending.error);
         jsonResponse(response, { disconnected: true }); return;
       }
+      if (input.action === 'repositories.list') {
+        const result = await client.from('workspace_repository_reports')
+          .select('id,repository,branch,snapshot_at,updated_at,loaded_commits,ai_marked')
+          .eq('owner_id', user.id).order('updated_at', { ascending: false }).limit(30);
+        databaseError(result.error);
+        jsonResponse(response, { items: result.data || [] }); return;
+      }
+      if (input.action === 'repositories.get') {
+        const reportId = text(input.id);
+        if (!/^[a-f0-9-]{36}$/i.test(reportId)) throw new ApiError(400, 'Choose a valid saved repository.');
+        const result = await client.from('workspace_repository_reports')
+          .select('id,repository,branch,snapshot_at,updated_at,loaded_commits,ai_marked,payload')
+          .eq('id', reportId).eq('owner_id', user.id).maybeSingle();
+        databaseError(result.error);
+        if (!result.data) throw new ApiError(404, 'This saved repository is not available to your account.');
+        jsonResponse(response, result.data); return;
+      }
       const credential = provider === 'github' && input.access === 'public' ? undefined : await getCredential(admin, user.id, provider, env);
       if (provider === 'github' && credential && ['oauth', 'token'].includes(text(input.access)) && credential.mode !== input.access) throw new ApiError(409, `Your GitHub connection uses ${credential.mode === 'oauth' ? 'authorization' : 'a token'}. Select that access option or connect using your selected method.`);
       if (input.action === 'list') {

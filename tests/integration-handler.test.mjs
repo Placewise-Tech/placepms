@@ -11,7 +11,7 @@ const env = { SUPABASE_URL: 'https://workspace-db.example.test', SUPABASE_SECRET
 const jwt = userId => `${Buffer.from('{"alg":"HS256"}').toString('base64url')}.${Buffer.from(JSON.stringify({ sub: userId, session_id: sessionId })).toString('base64url')}.test`;
 
 async function fixture(t) {
-  const connections = new Map(); const states = new Map(); let active = true; let authUnavailable = false; let disconnectOnRefresh = false; let exchanges = 0;
+  const connections = new Map(); const states = new Map(); const reports = new Map(); let active = true; let authUnavailable = false; let disconnectOnRefresh = false; let exchanges = 0;
   const providerCalls = [];
   const originalFetch = globalThis.fetch;
   t.mock.method(globalThis, 'fetch', async (input, options = {}) => {
@@ -54,13 +54,21 @@ async function fixture(t) {
       if (!state || Date.parse(state.expires_at) <= Date.now()) return Response.json(null);
       states.delete(hash); return Response.json(state);
     }
+    if (url.pathname.endsWith('/workspace_repository_reports')) {
+      const ownerId = url.searchParams.get('owner_id')?.slice(3);
+      const reportId = url.searchParams.get('id')?.slice(3);
+      const selected = [...reports.values()].filter(row => row.owner_id === ownerId && (!reportId || row.id === reportId));
+      const columns = url.searchParams.get('select')?.split(',') || [];
+      const result = selected.map(row => Object.fromEntries(columns.map(column => [column, row[column]])));
+      return Response.json(headers.get('accept')?.includes('object') ? result[0] || null : result);
+    }
     throw new Error(`Unexpected fixture request: ${url.pathname}`);
   });
   const server = createServer(createIntegrationsHandler(env)); await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => new Promise(resolve => server.close(resolve)));
   const url = `http://127.0.0.1:${server.address().port}/api/integrations`;
   const post = (body, userId = owner) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt(userId)}` }, body: JSON.stringify(body) });
-  return { url, post, connections, states, providerCalls, revoke: () => { active = false; }, failAuth: () => { authUnavailable = true; }, disconnectDuringRefresh: () => { disconnectOnRefresh = true; }, exchanges: () => exchanges };
+  return { url, post, connections, states, reports, providerCalls, revoke: () => { active = false; }, failAuth: () => { authUnavailable = true; }, disconnectDuringRefresh: () => { disconnectOnRefresh = true; }, exchanges: () => exchanges };
 }
 
 test('authenticated token connection encrypts credentials and isolates status/disconnect by user', async t => {
@@ -80,6 +88,21 @@ test('authenticated token connection encrypts credentials and isolates status/di
   assert.equal(app.connections.size, 1);
   await app.post({ action: 'disconnect', provider: 'github' });
   assert.equal(app.connections.size, 0);
+});
+
+test('saved repository analyses can be listed and opened only by their owner', async t => {
+  const app = await fixture(t);
+  const id = '33333333-3333-4333-8333-333333333333';
+  const report = { id, owner_id: owner, repository: 'owner/private-repo', branch: 'main', snapshot_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-02T00:00:00Z', loaded_commits: 4, ai_marked: 1, payload: { provider: 'github', github: { repository: { visibility: 'private' } } } };
+  app.reports.set(id, report);
+  const list = await app.post({ action: 'repositories.list', provider: 'github' });
+  assert.equal(list.status, 200);
+  assert.deepEqual((await list.json()).items, [{ id, repository: report.repository, branch: report.branch, snapshot_at: report.snapshot_at, updated_at: report.updated_at, loaded_commits: 4, ai_marked: 1 }]);
+  const opened = await app.post({ action: 'repositories.get', provider: 'github', id });
+  assert.equal((await opened.json()).payload.github.repository.visibility, 'private');
+  assert.equal((await app.post({ action: 'repositories.list', provider: 'github' }, other).then(response => response.json())).items.length, 0);
+  assert.equal((await app.post({ action: 'repositories.get', provider: 'github', id }, other)).status, 404);
+  assert.equal((await app.post({ action: 'repositories.get', provider: 'github', id: 'invalid' })).status, 400);
 });
 
 test('OAuth uses cookie/PKCE state bound to the starting account and consumes it once', async t => {
