@@ -12,6 +12,7 @@ import './system.css'
 import './home-crystalline.css'
 import './crystalline-ui.css'
 import './fresh-site.css'
+import './theme-wine.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(

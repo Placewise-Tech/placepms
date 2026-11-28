@@ -1,0 +1,509 @@
+/* PlacePMS 60/30/10 wine-red theme
+   60% wine red: major surfaces and brand moments
+   30% black: structure, navigation and reading areas
+   10% ash grey: text, borders and subtle accents
+*/
+:root {
+  --wine-red: #791725;
+  --wine-red-bright: #a62a3d;
+  --wine-red-soft: #961f32;
+  --wine-black: #0b0b0c;
+  --wine-black-soft: #151517;
+  --ash-grey: #aaa9a6;
+  --ash-grey-light: #d2d0cb;
+  --ash-grey-dark: #85847f;
+
+  --nebula-bg: var(--wine-black);
+  --nebula-panel: var(--wine-black-soft);
+  --nebula-surface: #1d1c1e;
+  --nebula-cyan: var(--wine-red-bright);
+  --nebula-violet: var(--wine-red-soft);
+  --nebula-text: var(--ash-grey-light);
+  --nebula-muted: var(--ash-grey);
+  --nebula-border: #353436;
+  --nebula-glow: rgba(166, 42, 61, .24);
+
+  --fresh-ink: var(--ash-grey-light);
+  --fresh-muted: var(--ash-grey);
+  --fresh-line: #353436;
+  --fresh-paper: var(--wine-black);
+  --fresh-white: var(--wine-black-soft);
+  --fresh-teal: var(--wine-red-bright);
+  --fresh-cyan: var(--wine-red);
+  --fresh-blue: var(--wine-black-soft);
+  --fresh-violet: var(--wine-red-soft);
+
+  --ui-canvas: var(--wine-black);
+  --ui-panel: rgba(21, 21, 23, .94);
+  --ui-panel-solid: var(--wine-black-soft);
+  --ui-well: #1d1c1e;
+  --ui-ink: var(--ash-grey-light);
+  --ui-muted: var(--ash-grey);
+  --ui-subtle: var(--ash-grey-dark);
+  --ui-line: #353436;
+  --ui-cyan: var(--wine-red-bright);
+  --ui-cyan-bright: #ba354a;
+  --ui-teal: var(--wine-red);
+  --ui-violet: var(--wine-red-soft);
+  --ui-shadow: 0 14px 36px rgba(0, 0, 0, .38), 0 0 0 1px #353436;
+  --ui-shadow-hover: 0 20px 45px rgba(121, 23, 37, .24), 0 0 28px rgba(0, 0, 0, .22);
+
+  --dash-bg: var(--wine-red);
+  --dash-card: var(--wine-black-soft);
+  --dash-text: var(--ash-grey-light);
+  --dash-muted: var(--ash-grey);
+  --dash-border: #565254;
+  --dash-brand: var(--wine-red-bright);
+  --dash-brand-strong: #c44356;
+  --dash-brand-soft: #32151b;
+  --dash-violet: var(--wine-red-soft);
+  --dash-shadow: 0 8px 30px rgba(0, 0, 0, .28);
+  --home-brand: var(--wine-red-bright);
+  --home-text: var(--ash-grey-light);
+  --home-muted: var(--ash-grey);
+  --home-border: #565254;
+  --auth-accent: var(--wine-red-bright);
+  --auth-border: #565254;
+  --auth-muted: var(--ash-grey);
+  --idea-brand: var(--wine-red-bright);
+  --idea-text: var(--ash-grey-light);
+  --idea-muted: var(--ash-grey);
+  --idea-border: #565254;
+  --idea-bg: var(--wine-black-soft);
+}
+
+html,
+body,
+#root,
+.app-nebula,
+.home-page,
+.site-home,
+.workspace-gate,
+.auth-recovery {
+  background: var(--wine-black) !important;
+  color: var(--ash-grey-light) !important;
+  color-scheme: dark;
+}
+
+::selection {
+  background: rgba(166, 42, 61, .48);
+  color: #fff;
+}
+
+.dashboard,
+.dashboard-dark,
+.dashboard.workspace-studio,
+.dashboard.workspace-studio.dashboard-dark,
+.admin-workspace {
+  --dash-bg: var(--wine-red) !important;
+  --dash-card: var(--wine-black-soft) !important;
+  --dash-text: var(--ash-grey-light) !important;
+  --dash-muted: var(--ash-grey) !important;
+  --dash-border: #565254 !important;
+  --dash-brand: var(--wine-red-bright) !important;
+  --dash-brand-strong: #c44356 !important;
+  --dash-brand-soft: #32151b !important;
+  --dash-violet: var(--wine-red-soft) !important;
+  color: var(--ash-grey-light) !important;
+  background: var(--wine-red) !important;
+  color-scheme: dark;
+}
+
+.dash-shell,
+.dashboard.workspace-studio .dash-main,
+.admin-workspace .admin-main {
+  background:
+    radial-gradient(circle at 100% 0, rgba(166, 42, 61, .22), transparent 32%),
+    var(--wine-red) !important;
+}
+
+.dash-sidebar,
+.dashboard.workspace-studio .dash-sidebar,
+.admin-workspace .dash-sidebar,
+.dash-header,
+.dashboard.workspace-studio .dash-header,
+.admin-workspace .admin-topbar,
+.dash-panel,
+.dashboard.workspace-studio .dash-panel,
+.dashboard.workspace-studio.dashboard-dark .dash-panel,
+.admin-workspace .admin-panel,
+.dash-stat,
+.dashboard.workspace-studio .dash-stat,
+.dashboard.workspace-studio.dashboard-dark .dash-stat,
+.admin-workspace .admin-metric,
+.studio-card,
+.studio-dialog,
+.workspace-list-item,
+.dash-project-card {
+  background: var(--wine-black-soft) !important;
+  border-color: #565254 !important;
+  color: var(--ash-grey-light) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .24) !important;
+}
+
+.dash-sidebar,
+.dash-header,
+.admin-workspace .dash-sidebar,
+.admin-workspace .admin-topbar {
+  background: var(--wine-black) !important;
+}
+
+.dash-nav-item,
+.admin-workspace .admin-nav-item,
+.dash-page-heading p,
+.dash-panel-heading p,
+.dash-stat > p,
+.dash-muted,
+.workspace-muted,
+.dash-breadcrumb,
+.dash-breadcrumb > span,
+.dash-breadcrumb > svg,
+.dash-program,
+.dash-sync,
+.dash-heading-date,
+.dash-empty p,
+.dash-project-card > p,
+.dash-user-copy small {
+  color: var(--ash-grey) !important;
+}
+
+.dash-nav-item.active,
+.admin-workspace .admin-nav-item.active,
+.dash-create-button,
+.dash-sidebar-help,
+.dash-brand-mark,
+.dash-sync,
+.dash-institution,
+.dash-icon-button {
+  color: var(--ash-grey-light) !important;
+  background: var(--dash-brand-soft) !important;
+  border-color: rgba(166, 42, 61, .55) !important;
+}
+
+.dash-nav-item.active,
+.admin-workspace .admin-nav-item.active {
+  box-shadow: inset 3px 0 var(--wine-red-bright), 0 6px 18px rgba(0, 0, 0, .22) !important;
+}
+
+.dash-button,
+.dash-icon-button,
+.dash-command-trigger,
+.dash-institution,
+.studio-tabs,
+.dash-status,
+.workspace-option,
+.workspace-options button,
+.admin-control-form input,
+.admin-control-form textarea,
+.admin-control-form select,
+.dashboard input,
+.dashboard textarea,
+.dashboard select,
+.workspace-gate input {
+  color: var(--ash-grey-light) !important;
+  background: var(--wine-black-soft) !important;
+  border-color: #565254 !important;
+}
+
+.dash-button-primary,
+.auth-submit,
+.site-button,
+.home-button-primary,
+.dash-create-button > span {
+  color: #fff !important;
+  background: var(--wine-red-bright) !important;
+  border-color: var(--wine-red-bright) !important;
+  box-shadow: 0 8px 24px rgba(121, 23, 37, .32) !important;
+}
+
+.dash-button-primary:hover,
+.auth-submit:hover,
+.site-button:hover,
+.home-button-primary:hover {
+  background: #ba354a !important;
+  border-color: #ba354a !important;
+}
+
+.dash-button:not(.dash-button-primary),
+.dash-icon-button,
+.dash-command-trigger,
+.site-button-secondary,
+.home-button,
+.home-button-plain {
+  color: var(--ash-grey-light) !important;
+  background: var(--wine-black-soft) !important;
+  border-color: #565254 !important;
+}
+
+.dash-progress,
+.dash-completion-ring,
+.dash-ring-track,
+.github-progress,
+.workspace-progress {
+  background: #353436 !important;
+}
+
+.dash-progress span,
+.dash-ring-value,
+.dash-completion-ring::before,
+.github-progress > span,
+.workspace-progress > span,
+.github-intensity-4,
+.dash-stat-line {
+  background: var(--wine-red-bright) !important;
+  stroke: var(--wine-red-bright) !important;
+}
+
+.github-intensity-1 { background: #5a2029 !important; }
+.github-intensity-2 { background: #7d2634 !important; }
+.github-intensity-3 { background: #92293a !important; }
+.github-intensity-4 { background: #b83a4e !important; }
+
+.dash-status.is-complete,
+.dash-status.is-incomplete,
+.dash-status.is-inactive,
+.workspace-options button.selected,
+.studio-tabs > button[aria-selected="true"] {
+  color: var(--ash-grey-light) !important;
+  background: #32151b !important;
+  border-color: #a62a3d !important;
+}
+
+.dash-overdue,
+.workspace-danger,
+.workspace-removed,
+.dash-alert-error,
+.auth-feedback-error {
+  color: #e9c6cb !important;
+  border-color: #b83a4e !important;
+  background: #4b171f !important;
+}
+
+/* Public site and auth surfaces */
+.auth-studio,
+.auth-form-shell,
+.auth-interface,
+.workspace-gate-card {
+  background: var(--wine-black) !important;
+  color: var(--ash-grey-light) !important;
+  border-color: #565254 !important;
+  color-scheme: dark;
+}
+
+.auth-showcase,
+.auth-form-shell {
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(166, 42, 61, .18), transparent 55%),
+    var(--wine-black) !important;
+}
+
+.auth-card,
+.auth-mode-tabs,
+.auth-role-grid button,
+.auth-login-hint,
+.auth-success ol,
+.auth-recovery .workspace-gate-card,
+.site-header,
+.site-product-card,
+.site-feature-grid article,
+.site-faq,
+.site-footer,
+.home-header,
+.home-preview,
+.home-feature,
+.home-stack-card,
+.home-start,
+.home-journey-center,
+.home-team-card,
+.home-faq details {
+  background: var(--wine-black-soft) !important;
+  border-color: #565254 !important;
+  color: var(--ash-grey-light) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .28) !important;
+}
+
+.auth-form input,
+.auth-role-grid button,
+.site-search input,
+.dashboard input,
+.dashboard textarea,
+.dashboard select,
+.admin-control-form input,
+.admin-control-form textarea,
+.admin-control-form select,
+.dash-command-trigger {
+  color: var(--ash-grey-light) !important;
+  background: #1d1c1e !important;
+  border-color: #565254 !important;
+}
+
+.auth-form input:focus,
+.site-search input:focus,
+.dashboard input:focus,
+.dashboard textarea:focus,
+.dashboard select:focus {
+  border-color: var(--wine-red-bright) !important;
+  box-shadow: 0 0 0 3px rgba(166, 42, 61, .18) !important;
+  outline: none !important;
+}
+
+.auth-mode-tabs button[aria-pressed="true"],
+.auth-role-grid button[aria-pressed="true"],
+.home-flow-options button[aria-pressed="true"],
+.studio-tabs > button[aria-selected="true"] {
+  color: #fff !important;
+  background: #32151b !important;
+  border-color: var(--wine-red-bright) !important;
+}
+
+.auth-eyebrow,
+.auth-card-heading > p,
+.auth-showcase-copy > p,
+.auth-showcase-bottom,
+.auth-form-footer,
+.auth-universe-caption,
+.auth-login-hint,
+.site-kicker,
+.site-proof,
+.site-section-heading p,
+.site-feature-grid p,
+.site-footer p,
+.site-footer-links button,
+.home-section-heading > p,
+.home-feature p,
+.home-faq p,
+.home-preview-footer,
+.home-muted,
+.dash-muted {
+  color: var(--ash-grey) !important;
+}
+
+.auth-showcase h2 span,
+.auth-universe-core,
+.auth-submit,
+.site-kicker,
+.site-kicker-dot,
+.site-hero h1 em,
+.site-section-heading h2 em,
+.site-cta h2 em,
+.home-hero h1 > span,
+.home-section-heading h2,
+.dash-eyebrow,
+.github-eyebrow,
+.dash-text-link {
+  color: var(--wine-red-bright) !important;
+}
+
+.site-section-muted,
+.site-cta,
+.site-steps,
+.home-page.home-crystalline,
+.home-page.home-next,
+.home-section {
+  background: var(--wine-red) !important;
+  color: var(--ash-grey-light) !important;
+  border-color: #565254 !important;
+}
+
+.site-section-dark {
+  background: var(--wine-black) !important;
+  color: var(--ash-grey-light) !important;
+  border-color: #565254 !important;
+}
+
+.site-feature-icon,
+.site-feature-icon-teal,
+.site-feature-icon-violet,
+.auth-universe-core,
+.auth-success-icon {
+  color: var(--ash-grey-light) !important;
+  background: #32151b !important;
+  border-color: #a62a3d !important;
+}
+
+@media (max-width: 800px) {
+  .auth-showcase { display: none !important; }
+  .auth-form-shell { min-height: 100dvh; }
+}
+
+/* Repository Hub: three controls, GitHub only */
+.repository-hub {
+  min-height: 260px;
+}
+
+.repository-hub-fetch {
+  display: grid;
+  grid-template-columns: minmax(180px, 230px) minmax(280px, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid #565254;
+  border-radius: 14px;
+  background: var(--wine-black-soft);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .28);
+}
+
+.repository-hub-scope,
+.repository-hub-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ash-grey-light);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.repository-hub-scope > span,
+.repository-hub-link > span {
+  color: var(--ash-grey);
+  font-size: 9px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.repository-hub select,
+.repository-hub input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #565254;
+  border-radius: 9px;
+  padding: 0 13px;
+  color: var(--ash-grey-light);
+  background: #1d1c1e;
+  outline: none;
+  font-size: 12px;
+}
+
+.repository-hub select:focus,
+.repository-hub input:focus {
+  border-color: var(--wine-red-bright);
+  box-shadow: 0 0 0 3px rgba(166, 42, 61, .18);
+}
+
+.repository-hub-fetch-button {
+  height: 46px;
+  min-width: 112px;
+  border-radius: 9px;
+}
+
+.repository-hub-alert {
+  margin: 0 0 14px;
+}
+
+.repository-hub-result {
+  margin-top: 18px;
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .repository-hub-fetch {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .repository-hub-fetch-button {
+    width: 100%;
+  }
+}

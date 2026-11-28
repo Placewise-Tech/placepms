@@ -19,6 +19,7 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
   const location = useLocation(); const query = new URLSearchParams(location.search); const connectedProvider = query.get('connected');
   const initialProvider = connectedProvider === 'github' || connectedProvider === 'figma' || connectedProvider === 'miro' ? connectedProvider : view === 'figma' ? 'figma' : view === 'miro' ? 'miro' : 'github';
   const [provider, setProvider] = useState<IntegrationProvider>(initialProvider); const [status, setStatus] = useState<IntegrationStatus>({ connections: [], oauth: { github: false, figma: false, miro: false } });
+  const [repositoryScope, setRepositoryScope] = useState<'public' | 'public-private' | 'single'>('public');
   const [accessModes, setAccessModes] = useState<Partial<Record<IntegrationProvider, AccessMode>>>({}); const connection = status.connections.find(item => item.provider === provider); const access = accessModes[provider] || connection?.mode || 'oauth';
   const authorized = Boolean(connection && (provider !== 'github' || connection.mode === access)); const setAccess = (mode: AccessMode) => setAccessModes(current => ({ ...current, [provider]: mode }));
   const [token, setToken] = useState(''); const [target, setTarget] = useState(query.get('target') || ''); const [branch, setBranch] = useState(''); const [days, setDays] = useState('30'); const [parentId, setParentId] = useState(''); const [level, setLevel] = useState('projects');
@@ -70,6 +71,60 @@ export default function IntegrationWorkspace({ view, data, onChanged }: { view: 
     const exported = report.github ? { ...report, github: { ...report.github, commits: report.github.commits.map(item => ({ ...item, aiAssistance: detectCommitAI(item) })) } } : report;
     downloadText(`${provider}-inspection.json`, JSON.stringify(exported, null, 2), 'application/json');
   };
+  if (view === 'repositories') {
+    const githubOnlyFetch = async () => {
+      const url = target.trim();
+      if (!/^https?:\/\/github\.com\/[^/\s]+\/[^/\s]+/i.test(url) && !/^[^/\s]+\/[^/\s]+$/.test(url)) {
+        setError('Enter a GitHub repository URL or owner/repository.');
+        return;
+      }
+      setError('');
+      setNotice('');
+      setProvider('github');
+      const useAuthorizedAccess = repositoryScope === 'public-private' || (repositoryScope === 'single' && authorized);
+      setAccess(useAuthorizedAccess ? 'oauth' : 'public');
+      if (repositoryScope === 'public-private' && !authorized) {
+        if (!status.oauth.github) {
+          setError('GitHub authorization is not configured for this workspace.');
+          return;
+        }
+        try {
+          const result = await workspaceRequest<{ url: string }>('integrations', { action: 'connect-oauth', provider: 'github', access: 'oauth', target: url });
+          window.location.assign(result.url);
+        } catch (cause) {
+          setError(errorMessage(cause));
+        }
+        return;
+      }
+      await inspect({ target: url, access: useAuthorizedAccess ? 'oauth' : 'public' });
+    };
+
+    return <div className="repository-hub">
+      {error && <div className="dash-alert dash-alert-error repository-hub-alert" role="alert">{error}</div>}
+      {notice && <div className="dash-alert repository-hub-alert" role="status">{notice}</div>}
+      <form className="repository-hub-fetch" onSubmit={event => { event.preventDefault(); void githubOnlyFetch(); }}>
+        <label className="repository-hub-scope">
+          <span>Repository type</span>
+          <select value={repositoryScope} onChange={event => setRepositoryScope(event.target.value as 'public' | 'public-private' | 'single')}>
+            <option value="public">Public</option>
+            <option value="public-private">Public+private</option>
+            <option value="single">Single repository</option>
+          </select>
+        </label>
+        <label className="repository-hub-link">
+          <span>Repository link</span>
+          <input type="text" value={target} onChange={event => setTarget(event.target.value)} placeholder="https://github.com/owner/repository" disabled={busy === 'inspect'} aria-label="GitHub repository URL" />
+        </label>
+        <button className="dash-button dash-button-primary repository-hub-fetch-button" type="submit" disabled={Boolean(busy)}>
+          <Search size={16} />
+          {busy === 'inspect' ? 'Fetching...' : 'Fetch'}
+        </button>
+      </form>
+      {report?.github && <section className="repository-hub-result">
+        <GitHubRepositoryAnalysis key={`${report.repository}:${report.branch}:${report.github.window.until}`} analysis={report.github} busy={busy} progress={analysisProgress} onCommit={loadCommit} onLoadMore={loadHistory} onAnalyzeChanges={analyzeChanges} onStop={() => analysisAbort.current?.abort()} />
+      </section>}
+    </div>;
+  }
   const setup = <div className="studio-inspect-grid"><div><div className="workspace-options">{choices.map(choice => <button key={choice.id} disabled={!!busy} className={access === choice.id ? 'selected' : ''} aria-pressed={access === choice.id} onClick={() => { setAccess(choice.id as AccessMode); clearInspection(); setResources(null); }}><strong>{choice.title}</strong><span>{choice.text}</span></button>)}</div>
     {connection && <div className="workspace-callout"><Link2 size={18} /><div><strong>{connection.account}</strong><p>{connection.mode === 'oauth' ? 'Authorized account' : 'Encrypted access token'} · Updated {new Date(connection.updated_at).toLocaleDateString()}</p></div><button className="dash-icon-button" aria-label="Disconnect" title="Disconnect" disabled={!!busy} onClick={() => void operation('disconnect', async () => { await request('disconnect'); clearInspection(); setResources(null); await loadStatus(); await onChanged(); setNotice('Connection removed from PlacePMS. You can also revoke the app or token in the provider settings.'); })}><Unplug size={15} /></button></div>}
     {access === 'oauth' && !authorized && <div className="workspace-callout workspace-spaced"><div><strong>Connect your {labels[provider]} account</strong><p>{status.oauth[provider] ? `Authorize PlacePMS to browse resources allowed by your ${labels[provider]} account.` : `The PlacePMS administrator must finish the one-time ${labels[provider]} application setup.`}</p></div><button className="dash-button dash-button-primary" disabled={!!busy || !status.oauth[provider]} onClick={() => void operation('authorize', async () => { const result = await request<{ url: string }>('connect-oauth'); window.location.assign(result.url); })}>Connect {labels[provider]}</button></div>}
