@@ -45,6 +45,27 @@ test('provider requests never send credentials to another host or follow redirec
   assert.equal(calls[1].options.headers.get('Authorization'), null);
 });
 
+test('GitHub repository catalogs load all 100-item pages in bounded batches', async t => {
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    const parsed = new URL(url);
+    const page = Number(parsed.searchParams.get('page'));
+    requests.push({ page, perPage: parsed.searchParams.get('per_page'), authorization: new Headers(options.headers).get('authorization') });
+    const hasMore = page < 8;
+    const items = page <= 8 ? [{ id: page, full_name: `owner/repo-${page}`, private: page % 2 === 0 }] : [];
+    return Response.json(items, { headers: hasMore ? { link: `<https://api.github.com/user/repos?page=${page + 1}>; rel="next"` } : {} });
+  });
+  const credential = { accessToken: 'private-github-token', mode: 'token' };
+  const first = await listResources('github', { allPages: true }, credential);
+  assert.deepEqual(first.items.map(item => item.title), ['owner/repo-1', 'owner/repo-2', 'owner/repo-3', 'owner/repo-4', 'owner/repo-5']);
+  assert.equal(first.nextPage, 6);
+  const second = await listResources('github', { allPages: true, page: first.nextPage }, credential);
+  assert.deepEqual(second.items.map(item => item.title), ['owner/repo-6', 'owner/repo-7', 'owner/repo-8']);
+  assert.equal(second.nextPage, undefined);
+  assert.deepEqual(requests.map(item => item.page), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.ok(requests.every(item => item.perPage === '100' && item.authorization === 'Bearer private-github-token'));
+});
+
 test('provider failures expose useful permission and rate-limit messages without leaking token responses', async t => {
   for (const [status, expected] of [[401, /expired|invalid/], [403, /denied access/], [404, /not accessible/], [429, /rate limit/]]) {
     const mocked = t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify({ access_token: 'do-not-leak' }), { status }));

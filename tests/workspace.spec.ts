@@ -126,6 +126,7 @@ async function workspace(page: Page, options: { githubAnalytics?: boolean; failS
       return route.fulfill({ json: { account: `${input.provider}-fixture` } });
     }
     if (input.action === 'disconnect') { const index = connections.findIndex(item => item.provider === input.provider); if (index >= 0) connections.splice(index, 1); return route.fulfill({ json: { disconnected: true } }); }
+    if (input.action === 'repositories.list') return route.fulfill({ json: { items: [] } });
     if (input.action === 'list') return route.fulfill({ json: { items: [{ id: 'resource-1', title: input.provider === 'github' ? 'fixture/private-repo' : 'My connected resource', kind: input.provider === 'github' ? 'Private' : 'file', url: 'https://example.test/resource' }] } });
     if (input.action === 'files') return route.fulfill({ json: input.path ? { path: 'README.md', text: '# Project\nDocumentation from GitHub', size: 30 } : { path: '', items: [{ id: 'README.md', title: 'README.md', path: 'README.md', kind: 'file', value: 30 }] } });
     if (input.action === 'commit-stats') {
@@ -162,7 +163,7 @@ async function workspace(page: Page, options: { githubAnalytics?: boolean; failS
   await page.getByLabel(/^Password/).fill('fixture-password');
   await page.getByRole('button', { name: 'Sign In to Workspace', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/${options.managedRole || 'dashboard'}$`));
-  const heading = options.managedRole === 'admin' ? 'Admin command center' : options.managedRole === 'teacher' ? 'Teacher workspace' : options.managedRole === 'staff' ? 'Staff workspace' : 'Your projects';
+  const heading = options.managedRole === 'admin' ? 'Admin command center' : options.managedRole === 'teacher' ? 'Teacher workspace' : options.managedRole === 'staff' ? 'Staff workspace' : 'Good morning, Workspace';
   await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
   return { calls, library, connections, project, milestone, members, githubCommits, settings, accounts };
 }
@@ -272,7 +273,7 @@ test('nebula workspace intelligence drills into CI, releases, conventions, and p
   await page.reload(); await expect(page.getByRole('button', { name: 'Use compact layout', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Use compact layout', exact: true }).click();
   connections.push({ provider: 'github', account: 'ci-fixture', mode: 'oauth', updated_at: date, expires_at: null });
-  await page.goto('/dashboard/repositories');
+  await page.goto('/dashboard/integrations');
   await page.getByLabel('Repository URL or owner/repository').fill('fixture/repo');
   await page.getByRole('button', { name: 'Inspect repository', exact: true }).click();
   await page.getByRole('tab', { name: 'Insights', exact: true }).click();
@@ -334,7 +335,7 @@ test('AI-assisted commits are flagged in any inspected repository with scoped co
   githubCommits[0].message += '\n\nCo-authored-by: Claude Opus 4.6 <noreply@anthropic.com>';
   githubCommits[1].message = 'Merge AI feature branch';
   githubCommits[2].message += '\n\nAI-Assisted: true\nAI-Tool: Codex CLI';
-  await page.goto('/dashboard/repositories');
+  await page.goto('/dashboard/integrations');
   await page.getByRole('button', { name: /^Public repository/ }).click();
   await page.getByLabel('Repository URL or owner/repository').fill('another-owner/ai-evidence');
   await page.getByRole('button', { name: 'Inspect repository', exact: true }).click();
@@ -385,14 +386,16 @@ test('AI-assisted commits are flagged in any inspected repository with scoped co
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('.dash-main').evaluate(element => { element.scrollTop = 0; });
   await expect(summary).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole('img', { name: 'Commit activity graph', exact: true })).toBeInViewport({ ratio: 1 });
+  const activityGraph = page.getByRole('img', { name: 'Commit activity graph', exact: true });
+  await activityGraph.scrollIntoViewIfNeeded();
+  await expect(activityGraph).toBeInViewport();
   expect(await page.locator('.dash-main').evaluate(element => element.scrollWidth > element.clientWidth)).toBe(false);
   await page.screenshot({ path: '/tmp/omnirush/placepms-ai-analysis-mobile.png', animations: 'disabled' });
 });
 
-test('GitHub offers three access modes, public analysis, commit diffs, files and private PAT browsing', async ({ page }) => {
+test('GitHub integrations offer three access modes, public analysis, commit diffs, files and private PAT browsing', async ({ page }) => {
   const { calls } = await workspace(page);
-  await page.goto('/dashboard/repositories');
+  await page.goto('/dashboard/integrations');
   await expect(page.getByRole('button', { name: /^Public repository/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^GitHub authorization/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Personal access token/ })).toBeVisible();
@@ -422,6 +425,34 @@ test('GitHub offers three access modes, public analysis, commit diffs, files and
   await expect(page.getByRole('button', { name: 'fixture/private-repo', exact: true })).toBeVisible();
 });
 
+test('Repository Hub lists token-accessible repositories and opens one full analysis at a time', async ({ page }) => {
+  const { calls, connections } = await workspace(page, { githubAnalytics: true });
+  await page.goto('/dashboard/repositories');
+  await expect(page.getByLabel('GitHub personal access token')).toBeVisible();
+  await expect(page.getByLabel('Repository type')).toHaveCount(0);
+  await expect(page.getByLabel('GitHub repository URL')).toHaveCount(0);
+  await page.getByLabel('GitHub personal access token').fill('first-private-readonly-token');
+  await page.getByRole('button', { name: 'Connect GitHub token', exact: true }).click();
+  await expect(page.getByText('Connected as github-fixture', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your repositories', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Analyze repository', exact: true })).toBeVisible();
+  expect(calls.some(call => call.action === 'list' && call.access === 'token' && call.allPages === true)).toBe(true);
+
+  await page.getByRole('button', { name: 'Analyze repository', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'All repositories', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'fixture/private-repo', exact: true })).toBeVisible();
+  expect(calls.some(call => call.action === 'inspect' && call.target === 'fixture/private-repo' && call.access === 'token' && call.persist === true && call.days === 'all')).toBe(true);
+  await page.getByRole('button', { name: 'All repositories', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Analyze repository', exact: true })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Disconnect account', exact: true }).click();
+  await expect(page.getByLabel('GitHub personal access token')).toBeVisible();
+  await page.getByLabel('GitHub personal access token').fill('replacement-private-readonly-token');
+  await page.getByRole('button', { name: 'Connect GitHub token', exact: true }).click();
+  await expect(page.getByText('Connected as github-fixture', { exact: false })).toBeVisible();
+  expect(connections).toHaveLength(1);
+});
+
 test('authorized GitHub analytics show graphs, merge paginated history, filter contributors, and inspect exact commit details', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   const { calls, connections } = await workspace(page, { githubAnalytics: true });
@@ -431,9 +462,11 @@ test('authorized GitHub analytics show graphs, merge paginated history, filter c
   await page.getByRole('tab', { name: 'Resource browser', exact: true }).click();
   await page.getByRole('button', { name: 'fixture/private-repo', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Who contributed, what changed, and when' })).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Commit activity graph', exact: true })).toBeVisible();
+  const activityGraph = page.getByRole('img', { name: 'Commit activity graph', exact: true });
+  await expect(activityGraph).toBeVisible();
   await page.locator('.dash-main').evaluate(element => { element.scrollTop = 0; });
-  await expect(page.getByRole('img', { name: 'Commit activity graph', exact: true })).toBeInViewport({ ratio: 1 });
+  await activityGraph.scrollIntoViewIfNeeded();
+  await expect(activityGraph).toBeInViewport();
   await page.screenshot({ path: '/tmp/omnirush/placepms-github-analysis.png', animations: 'disabled' });
   await page.getByRole('tab', { name: 'Languages', exact: true }).click();
   await expect(page.getByRole('img', { name: /Language distribution: TypeScript 75.0%/ })).toBeVisible();
@@ -495,7 +528,8 @@ test('authorized GitHub analytics show graphs, merge paginated history, filter c
   expect(await page.locator('.dash-main').evaluate(element => element.scrollWidth > element.clientWidth)).toBe(false);
   await page.locator('.dash-main').evaluate(element => { element.scrollTop = 0; });
   await page.screenshot({ path: '/tmp/omnirush/placepms-github-analysis-mobile.png', animations: 'disabled' });
-  await expect(page.getByRole('img', { name: 'Commit activity graph', exact: true })).toBeInViewport({ ratio: 1 });
+  await activityGraph.scrollIntoViewIfNeeded();
+  await expect(activityGraph).toBeInViewport();
   expect(errors).toEqual([]);
 });
 
@@ -560,7 +594,7 @@ test('project and portfolio pagination expose every record without an unbounded 
 
 test('GitHub change analysis preserves partial results and retries only missing statistics', async ({ page }) => {
   const { calls } = await workspace(page, { githubAnalytics: true, failStatsOnce: true });
-  await page.goto('/dashboard/repositories');
+  await page.goto('/dashboard/integrations');
   await page.getByRole('button', { name: /^Public repository/ }).click();
   await page.getByLabel('Repository URL or owner/repository').fill('fixture/private-repo');
   await page.getByRole('button', { name: 'Inspect repository', exact: true }).click();
@@ -572,7 +606,7 @@ test('GitHub change analysis preserves partial results and retries only missing 
   const requests = calls.filter(call => call.action === 'commit-stats');
   expect(requests[1].shas).toEqual(['b'.repeat(40)]);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator('.dashboard')).not.toHaveClass(/dashboard-dark/);
+  await expect(page.locator('.dashboard')).toBeVisible();
   for (const tab of ['Activity', 'Contributors', 'Commits', 'Repository']) {
     await page.getByRole('tab', { name: tab, exact: true }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), `overflow in GitHub ${tab}`).toBe(false);

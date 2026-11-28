@@ -150,7 +150,7 @@ export function createIntegrationsHandler(env: NodeJS.ProcessEnv = process.env) 
       if (input.action === 'repositories.list') {
         const result = await client.from('workspace_repository_reports')
           .select('id,repository,branch,snapshot_at,updated_at,loaded_commits,ai_marked')
-          .eq('owner_id', user.id).order('updated_at', { ascending: false }).limit(30);
+          .eq('owner_id', user.id).order('updated_at', { ascending: false }).limit(1000);
         databaseError(result.error);
         const seen = new Set<string>();
         const items = (result.data || []).filter(item => {

@@ -51,8 +51,11 @@ const githubItem = (row: ObjectValue): InsightItem => ({ id: String(row.id ?? ro
 export async function listResources(provider: Provider, input: ObjectValue, credential: Credential): Promise<ResourcePage> {
   if (provider === 'github') {
     const page = pageNumber(input.page);
-    const result = await providerRequest(provider, `/user/repos?per_page=50&page=${page}&sort=updated&affiliation=owner,collaborator,organization_member`, credential);
-    return { items: rows(result.data).map(githubItem), nextPage: result.headers.get('link')?.includes('rel="next"') ? page + 1 : undefined };
+    const pages = input.allPages === true ? Array.from({ length: 5 }, (_, index) => page + index).filter(value => value <= 100) : [page];
+    const results = await Promise.all(pages.map(currentPage => providerRequest(provider, `/user/repos?per_page=100&page=${currentPage}&sort=updated&affiliation=owner,collaborator,organization_member`, credential)));
+    const lastPage = pages[pages.length - 1];
+    const hasMore = lastPage < 100 && Boolean(results[results.length - 1].headers.get('link')?.includes('rel="next"'));
+    return { items: results.flatMap(result => rows(result.data).map(githubItem)), nextPage: hasMore ? lastPage + 1 : undefined };
   }
   if (provider === 'figma') {
     const id = text(input.parentId).trim();

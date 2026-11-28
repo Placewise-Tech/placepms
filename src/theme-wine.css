@@ -492,38 +492,6 @@ body,
   line-height: 1.6;
 }
 
-.repository-hub-fetch {
-  display: grid;
-  grid-template-columns: minmax(180px, 230px) minmax(280px, 1fr) auto;
-  align-items: end;
-  gap: 14px;
-  padding: 22px;
-  border: 1px solid #565254;
-  border-radius: 14px;
-  background: var(--wine-black-soft);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .28);
-}
-
-.repository-hub-scope,
-.repository-hub-link {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  color: var(--ash-grey-light);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.repository-hub-scope > span,
-.repository-hub-link > span {
-  color: var(--ash-grey);
-  font-size: 9px;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-}
-
-.repository-hub select,
 .repository-hub input {
   width: 100%;
   height: 46px;
@@ -536,78 +504,9 @@ body,
   font-size: 12px;
 }
 
-.repository-hub select:focus,
 .repository-hub input:focus {
   border-color: var(--wine-red-bright);
   box-shadow: 0 0 0 3px rgba(166, 42, 61, .18);
-}
-
-.repository-hub-fetch-button {
-  height: 46px;
-  min-width: 112px;
-  border-radius: 9px;
-}
-
-.repository-hub-detached-add {
-  display: flex;
-  justify-content: flex-start;
-  margin: 14px 0 0;
-  padding: 14px 22px 0;
-  border-top: 1px solid #565254;
-}
-
-.repository-hub-detached-add .dash-button {
-  min-height: 42px;
-}
-
-.repository-hub-added-action {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 12px;
-}
-
-.repository-hub-added-button {
-  border-color: var(--wine-red-bright) !important;
-}
-
-.repository-hub-added-list {
-  display: grid;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 14px;
-  border: 1px solid #565254;
-  border-radius: 12px;
-  background: var(--wine-black-soft);
-}
-
-.repository-hub-added-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #565254;
-  border-radius: 9px;
-  color: var(--ash-grey-light);
-  background: var(--wine-black);
-  text-align: left;
-  cursor: pointer;
-}
-
-.repository-hub-added-item:hover {
-  border-color: var(--wine-red-bright);
-  background: #211316;
-}
-
-.repository-hub-added-item strong {
-  overflow-wrap: anywhere;
-}
-
-.repository-hub-added-item span,
-.repository-hub-added-list > p {
-  color: var(--ash-grey);
-  font-size: 10px;
 }
 
 .repository-hub-repositories {
@@ -624,31 +523,69 @@ body,
   gap: 8px;
 }
 
-.repository-hub-repository-item {
-  display: grid;
-  gap: 6px;
+.repository-hub-repository-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
   min-width: 0;
   padding: 12px 14px;
   border: 1px solid #565254;
   border-radius: 9px;
   color: var(--ash-grey-light);
   background: var(--wine-black);
-  text-align: left;
-  cursor: pointer;
 }
 
-.repository-hub-repository-item:hover {
+.repository-hub-repository-card:hover {
   border-color: var(--wine-red-bright);
   background: #211316;
 }
 
-.repository-hub-repository-item strong {
+.repository-hub-repository-card strong {
   overflow-wrap: anywhere;
 }
 
-.repository-hub-repository-item span {
+.repository-hub-repository-card > div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.repository-hub-repository-card span {
   color: var(--ash-grey);
   font-size: 10px;
+}
+
+.repository-hub-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.repository-hub-detail-heading h2 {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: var(--ash-grey-light);
+  font-size: 18px;
+}
+
+.repository-hub-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 32px;
+  border: 1px dashed #565254;
+  border-radius: 14px;
+  color: var(--ash-grey);
+  text-align: center;
+}
+
+.repository-hub-empty p {
+  max-width: 420px;
+  margin: 0;
+  font-size: 12px;
 }
 
 .repository-hub-alert {
@@ -680,27 +617,9 @@ body,
     width: 100%;
   }
 
-  .repository-hub-fetch {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 16px;
-  }
-
-  .repository-hub-fetch-button {
-    width: 100%;
-  }
-
-  .repository-hub-detached-add {
-    padding-inline: 16px;
-  }
-
-  .repository-hub-detached-add .dash-button {
-    width: 100%;
-  }
-
-  .repository-hub-added-item {
-    align-items: flex-start;
+  .repository-hub-repository-card,
+  .repository-hub-detail-heading {
+    align-items: stretch;
     flex-direction: column;
-    gap: 6px;
   }
 }
