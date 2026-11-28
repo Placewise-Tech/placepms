@@ -426,9 +426,70 @@ body,
   .auth-form-shell { min-height: 100dvh; }
 }
 
-/* Repository Hub: three controls, GitHub only */
+/* Repository Hub: owner-connected GitHub repositories */
 .repository-hub {
   min-height: 260px;
+}
+
+.repository-hub-account,
+.repository-hub-repositories {
+  margin-bottom: 18px;
+  padding: 20px;
+  border: 1px solid #565254;
+  border-radius: 14px;
+  background: var(--wine-black-soft);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .22);
+}
+
+.repository-hub-account-heading,
+.repository-hub-repositories-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.repository-hub-account-heading h2,
+.repository-hub-repositories-heading h2 {
+  margin: 0;
+  color: var(--ash-grey-light);
+  font-size: 15px;
+}
+
+.repository-hub-account-heading p,
+.repository-hub-repositories-heading p {
+  margin: 6px 0 0;
+  color: var(--ash-grey);
+  font-size: 11px;
+}
+
+.repository-hub-token {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.repository-hub-token label {
+  display: grid;
+  gap: 8px;
+  color: var(--ash-grey);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+.repository-hub-token button {
+  min-height: 46px;
+}
+
+.repository-hub-token-note {
+  margin: 12px 0 0;
+  color: var(--ash-grey);
+  font-size: 10px;
+  line-height: 1.6;
 }
 
 .repository-hub-fetch {
@@ -549,6 +610,47 @@ body,
   font-size: 10px;
 }
 
+.repository-hub-repositories {
+  margin-top: 18px;
+}
+
+.repository-hub-repositories-heading {
+  align-items: flex-start;
+}
+
+.repository-hub-repository-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.repository-hub-repository-item {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #565254;
+  border-radius: 9px;
+  color: var(--ash-grey-light);
+  background: var(--wine-black);
+  text-align: left;
+  cursor: pointer;
+}
+
+.repository-hub-repository-item:hover {
+  border-color: var(--wine-red-bright);
+  background: #211316;
+}
+
+.repository-hub-repository-item strong {
+  overflow-wrap: anywhere;
+}
+
+.repository-hub-repository-item span {
+  color: var(--ash-grey);
+  font-size: 10px;
+}
+
 .repository-hub-alert {
   margin: 0 0 14px;
 }
@@ -559,6 +661,25 @@ body,
 }
 
 @media (max-width: 700px) {
+  .repository-hub-account,
+  .repository-hub-repositories {
+    padding: 16px;
+  }
+
+  .repository-hub-account-heading,
+  .repository-hub-repositories-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .repository-hub-token {
+    grid-template-columns: 1fr;
+  }
+
+  .repository-hub-token button {
+    width: 100%;
+  }
+
   .repository-hub-fetch {
     grid-template-columns: 1fr;
     gap: 12px;

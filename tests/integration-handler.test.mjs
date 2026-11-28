@@ -102,10 +102,19 @@ test('authenticated token connection encrypts credentials and isolates status/di
   assert.ok(!JSON.stringify(status).includes('credentials'));
   assert.ok(!JSON.stringify(status).includes('private-pat-credential'));
   assert.deepEqual((await (await app.post({ action: 'status' }, other)).json()).connections, []);
+  const listed = await app.post({ action: 'list', provider: 'github', access: 'token' });
+  assert.equal(listed.status, 200);
+  assert.equal(app.providerCalls.at(-1).authorization, 'Bearer private-pat-credential');
+  const replaced = await app.post({ action: 'connect-token', provider: 'github', token: 'replacement-private-pat' });
+  assert.equal(replaced.status, 200);
+  assert.equal(JSON.parse(unseal(app.connections.get(`${owner}:github`).credentials, `${owner}:github`, env)).accessToken, 'replacement-private-pat');
   await app.post({ action: 'disconnect', provider: 'github' }, other);
   assert.equal(app.connections.size, 1);
   await app.post({ action: 'disconnect', provider: 'github' });
   assert.equal(app.connections.size, 0);
+  const reconnected = await app.post({ action: 'connect-token', provider: 'github', token: 'another-private-pat' });
+  assert.equal(reconnected.status, 200);
+  assert.equal(JSON.parse(unseal(app.connections.get(`${owner}:github`).credentials, `${owner}:github`, env)).accessToken, 'another-private-pat');
 });
 
 test('saved repository analyses can be listed and opened only by their owner', async t => {
