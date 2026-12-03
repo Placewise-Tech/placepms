@@ -5,8 +5,8 @@
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#060B19",
-  "theme_color": "#060B19",
+  "background_color": "#0e0817",
+  "theme_color": "#0e0817",
   "icons": [
     { "src": "/placewise-logo.png", "sizes": "582x140", "type": "image/png", "purpose": "any" }
   ]

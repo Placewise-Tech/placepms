@@ -80,7 +80,7 @@ export default function HomeTeam({ motionPaused }: { motionPaused: boolean }) {
     viewport.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft), behavior: reduced ? 'auto' : 'smooth' });
   };
 
-  return <section id="team" className="home-section home-team" aria-labelledby="home-team-title">
+  return <section id="team" className="site-section site-section-muted home-section home-team" aria-labelledby="home-team-title">
     <div className="home-container">
       <div className="home-team-heading">
         <div className="home-section-heading">

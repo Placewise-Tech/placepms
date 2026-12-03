@@ -69,7 +69,7 @@ export default function HomeAutomation({ motionPaused }: { motionPaused: boolean
     else downloadText('placepms-demo-insights.json', JSON.stringify({ sample: true, project: data.squads[0].title, completion: health.completion, overdue: health.overdue, awaitingReview: health.submitted }, null, 2), 'application/json');
   };
 
-  return <section id="automation" className="home-section home-automation" aria-labelledby="home-automation-title">
+  return <section id="automation" className="site-section home-section home-automation" aria-labelledby="home-automation-title">
     <div className="home-container home-automation-grid">
       <div className="home-automation-copy">
         <span className="home-eyebrow"><Workflow size={14} /> Connected by design</span>

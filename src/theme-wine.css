@@ -1,83 +1,122 @@
-/* PlacePMS Refined Editorial Theme: Midnight Obsidian, Indigo & Champagne
-   60% Deep Midnight Obsidian: calm, high-contrast canvas & navigation
-   30% Elevated Slate Glass: cards, panels, modals & reading surfaces
-   10% Luminous Indigo & Champagne: primary actions, focus states & accents
+/* PlacePMS Signature Palette: Dark Purple, Burgundy, Pink & Rich Blue
+   - Dark Purple (#0e0817 / #160d24 / #1f1333): primary canvas, navigation, cards & reading surfaces
+   - Burgundy (#2b0c1c / #6b1839 / #9d224e): depth sections, warm gradients & alert/danger accents
+   - Pink (#ec4899 / #f472b6 / #fbcfe8): luminous highlights, active states & brand accents
+   - Rich Blue (#1d4ed8 / #2563eb / #60a5fa): interactive focus rings, secondary metrics & gradient harmony
 */
 :root {
-  --wine-red: #0c1220;
-  --wine-red-bright: #818cf8;
-  --wine-red-soft: #6366f1;
-  --wine-black: #090d16;
-  --wine-black-soft: #101624;
-  --ash-grey: #94a3b8;
-  --ash-grey-light: #f1f5f9;
-  --ash-grey-dark: #64748b;
+  --pl-bg: #0e0817;
+  --pl-bg-deep: #090510;
+  --pl-surface: #160d24;
+  --pl-elevated: #1f1333;
+  --pl-glass: rgba(22, 13, 36, 0.86);
 
-  --elegant-elevated: #161e31;
-  --elegant-border: rgba(148, 163, 184, 0.14);
-  --elegant-border-strong: rgba(129, 140, 248, 0.36);
-  --elegant-gold: #d4af7a;
-  --elegant-gold-soft: rgba(212, 175, 122, 0.12);
-  --elegant-indigo-soft: rgba(99, 102, 241, 0.14);
-  --elegant-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pl-burgundy-deep: #260a19;
+  --pl-burgundy: #6b1839;
+  --pl-burgundy-bright: #9d224e;
+  --pl-burgundy-soft: rgba(157, 34, 78, 0.2);
 
-  --nebula-bg: var(--wine-black);
-  --nebula-panel: var(--wine-black-soft);
-  --nebula-surface: var(--elegant-elevated);
-  --nebula-cyan: var(--wine-red-bright);
-  --nebula-violet: var(--wine-red-soft);
-  --nebula-text: var(--ash-grey-light);
-  --nebula-muted: var(--ash-grey);
-  --nebula-border: var(--elegant-border);
-  --nebula-glow: rgba(99, 102, 241, 0.22);
+  --pl-pink: #ec4899;
+  --pl-pink-bright: #f472b6;
+  --pl-pink-light: #fbcfe8;
+  --pl-pink-soft: rgba(236, 72, 153, 0.16);
 
-  --fresh-ink: var(--ash-grey-light);
-  --fresh-muted: var(--ash-grey);
-  --fresh-line: var(--elegant-border);
-  --fresh-paper: var(--wine-black);
-  --fresh-white: var(--wine-black-soft);
-  --fresh-teal: var(--wine-red-bright);
-  --fresh-cyan: var(--wine-red-soft);
-  --fresh-blue: var(--wine-black-soft);
-  --fresh-violet: var(--elegant-gold);
+  --pl-blue: #2563eb;
+  --pl-blue-bright: #3b82f6;
+  --pl-blue-glow: #60a5fa;
+  --pl-blue-light: #bfdbfe;
+  --pl-blue-soft: rgba(37, 99, 235, 0.18);
 
-  --ui-canvas: var(--wine-black);
-  --ui-panel: rgba(16, 22, 36, 0.84);
-  --ui-panel-solid: var(--wine-black-soft);
-  --ui-well: var(--elegant-elevated);
-  --ui-ink: var(--ash-grey-light);
-  --ui-muted: var(--ash-grey);
-  --ui-subtle: var(--ash-grey-dark);
-  --ui-line: var(--elegant-border);
-  --ui-cyan: var(--wine-red-bright);
-  --ui-cyan-bright: #a5b4fc;
-  --ui-teal: var(--wine-red-soft);
-  --ui-violet: var(--elegant-gold);
-  --ui-shadow: 0 18px 42px -12px rgba(2, 6, 23, 0.55), 0 0 0 1px var(--elegant-border), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --ui-shadow-hover: 0 24px 54px -12px rgba(2, 6, 23, 0.7), 0 0 28px rgba(99, 102, 241, 0.16);
+  --pl-violet: #a855f7;
+  --pl-lavender: #c084fc;
+  --pl-text: #f5effa;
+  --pl-muted: #b9a8cc;
+  --pl-subtle: #8c79a6;
 
-  --dash-bg: var(--wine-red);
-  --dash-card: var(--wine-black-soft);
-  --dash-text: var(--ash-grey-light);
-  --dash-muted: var(--ash-grey);
-  --dash-border: var(--elegant-border);
-  --dash-brand: var(--wine-red-bright);
-  --dash-brand-strong: #a5b4fc;
-  --dash-brand-soft: var(--elegant-indigo-soft);
-  --dash-violet: var(--elegant-gold);
+  --pl-border: rgba(192, 132, 252, 0.17);
+  --pl-border-strong: rgba(236, 72, 153, 0.44);
+  --pl-border-blue: rgba(59, 130, 246, 0.42);
+  --pl-danger: #fda4af;
+  --pl-danger-border: rgba(251, 113, 133, 0.48);
+  --pl-danger-bg: rgba(136, 19, 55, 0.34);
+
+  --pl-gradient-brand: linear-gradient(135deg, #6b1839 0%, #db2777 50%, #2563eb 100%);
+  --pl-gradient-brand-hover: linear-gradient(135deg, #9d224e 0%, #ec4899 50%, #3b82f6 100%);
+  --pl-gradient-text: linear-gradient(115deg, #f9a8d4 0%, #f472b6 32%, #c084fc 64%, #60a5fa 100%);
+  --pl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shared legacy variable mappings */
+  --wine-red: var(--pl-burgundy-deep);
+  --wine-red-bright: var(--pl-pink-bright);
+  --wine-red-soft: var(--pl-burgundy-bright);
+  --wine-black: var(--pl-bg);
+  --wine-black-soft: var(--pl-surface);
+  --ash-grey: var(--pl-muted);
+  --ash-grey-light: var(--pl-text);
+  --ash-grey-dark: var(--pl-subtle);
+
+  --nebula-bg: var(--pl-bg);
+  --nebula-panel: var(--pl-surface);
+  --nebula-surface: var(--pl-elevated);
+  --nebula-cyan: var(--pl-pink-bright);
+  --nebula-violet: var(--pl-blue-glow);
+  --nebula-text: var(--pl-text);
+  --nebula-muted: var(--pl-muted);
+  --nebula-border: var(--pl-border);
+  --nebula-glow: rgba(236, 72, 153, 0.22);
+
+  --fresh-ink: var(--pl-text);
+  --fresh-muted: var(--pl-muted);
+  --fresh-line: var(--pl-border);
+  --fresh-paper: var(--pl-bg);
+  --fresh-white: var(--pl-surface);
+  --fresh-teal: var(--pl-pink-bright);
+  --fresh-cyan: var(--pl-blue-glow);
+  --fresh-blue: var(--pl-blue);
+  --fresh-violet: var(--pl-lavender);
+
+  --ui-canvas: var(--pl-bg);
+  --ui-panel: var(--pl-glass);
+  --ui-panel-solid: var(--pl-surface);
+  --ui-well: var(--pl-elevated);
+  --ui-ink: var(--pl-text);
+  --ui-muted: var(--pl-muted);
+  --ui-subtle: var(--pl-subtle);
+  --ui-line: var(--pl-border);
+  --ui-cyan: var(--pl-pink-bright);
+  --ui-cyan-bright: var(--pl-pink-light);
+  --ui-teal: var(--pl-blue-bright);
+  --ui-violet: var(--pl-lavender);
+  --ui-shadow: 0 18px 42px -12px rgba(7, 3, 14, 0.65), 0 0 0 1px var(--pl-border), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --ui-shadow-hover: 0 24px 54px -12px rgba(7, 3, 14, 0.78), 0 0 30px rgba(236, 72, 153, 0.18), 0 0 24px rgba(37, 99, 235, 0.14);
+
+  --dash-bg: #11091d;
+  --dash-card: var(--pl-surface);
+  --dash-text: var(--pl-text);
+  --dash-muted: var(--pl-muted);
+  --dash-border: var(--pl-border);
+  --dash-brand: var(--pl-pink-bright);
+  --dash-brand-strong: var(--pl-pink-light);
+  --dash-brand-soft: var(--pl-pink-soft);
+  --dash-violet: var(--pl-blue-glow);
   --dash-shadow: var(--ui-shadow);
-  --home-brand: var(--wine-red-bright);
-  --home-text: var(--ash-grey-light);
-  --home-muted: var(--ash-grey);
-  --home-border: var(--elegant-border);
-  --auth-accent: var(--wine-red-bright);
-  --auth-border: var(--elegant-border);
-  --auth-muted: var(--ash-grey);
-  --idea-brand: var(--wine-red-bright);
-  --idea-text: var(--ash-grey-light);
-  --idea-muted: var(--ash-grey);
-  --idea-border: var(--elegant-border);
-  --idea-bg: var(--wine-black-soft);
+
+  --home-brand: var(--pl-pink-bright);
+  --home-violet: var(--pl-blue-glow);
+  --home-panel: var(--pl-surface);
+  --home-text: var(--pl-text);
+  --home-muted: var(--pl-muted);
+  --home-border: var(--pl-border);
+
+  --auth-accent: var(--pl-pink-bright);
+  --auth-border: var(--pl-border);
+  --auth-muted: var(--pl-muted);
+
+  --idea-brand: var(--pl-pink-bright);
+  --idea-text: var(--pl-text);
+  --idea-muted: var(--pl-muted);
+  --idea-border: var(--pl-border);
+  --idea-bg: var(--pl-surface);
 }
 
 html,
@@ -88,468 +127,1389 @@ body,
 .site-home,
 .workspace-gate,
 .auth-recovery {
-  background: var(--wine-black) !important;
-  color: var(--ash-grey-light) !important;
+  background: var(--pl-bg) !important;
+  color: var(--pl-text) !important;
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: rgba(99, 102, 241, 0.38);
+  background: rgba(236, 72, 153, 0.36);
   color: #ffffff;
 }
 
-/* Subtle refined scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--wine-black);
+  background: var(--pl-bg-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(192, 132, 252, 0.25);
   border-radius: 999px;
-  border: 2px solid var(--wine-black);
+  border: 2px solid var(--pl-bg-deep);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(129, 140, 248, 0.42);
+  background: rgba(236, 72, 153, 0.48);
 }
 
-.dashboard,
-.dashboard-dark,
-.dashboard.workspace-studio,
-.dashboard.workspace-studio.dashboard-dark,
-.admin-workspace {
-  --dash-bg: var(--wine-red) !important;
-  --dash-card: var(--wine-black-soft) !important;
-  --dash-text: var(--ash-grey-light) !important;
-  --dash-muted: var(--ash-grey) !important;
-  --dash-border: var(--elegant-border) !important;
-  --dash-brand: var(--wine-red-bright) !important;
-  --dash-brand-strong: #a5b4fc !important;
-  --dash-brand-soft: var(--elegant-indigo-soft) !important;
-  --dash-violet: var(--elegant-gold) !important;
-  color: var(--ash-grey-light) !important;
-  background: var(--wine-red) !important;
-  color-scheme: dark;
-}
+/* ==========================================================================
+   Public Homepage (.site-home, .home-page, .home-next)
+   ========================================================================== */
 
-.dash-shell,
-.dashboard.workspace-studio .dash-main,
-.admin-workspace .admin-main {
+html .site-home.home-page.home-next {
+  --home-brand: var(--pl-pink-bright);
+  --home-violet: var(--pl-blue-glow);
+  --home-panel: var(--pl-surface);
+  --home-text: var(--pl-text);
+  --home-muted: var(--pl-muted);
+  --home-border: var(--pl-border);
+  --home-soft: rgba(236, 72, 153, 0.12);
   background:
-    radial-gradient(ellipse 65% 45% at 100% 0%, rgba(99, 102, 241, 0.12), transparent 60%),
-    radial-gradient(ellipse 45% 35% at 15% 100%, rgba(212, 175, 122, 0.06), transparent 60%),
-    var(--wine-red) !important;
+    radial-gradient(ellipse 65% 45% at 14% 8%, rgba(157, 34, 78, 0.2), transparent 58%),
+    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(37, 99, 235, 0.18), transparent 55%),
+    var(--pl-bg) !important;
+  color: var(--pl-text) !important;
 }
 
-.dash-sidebar,
-.dashboard.workspace-studio .dash-sidebar,
-.admin-workspace .dash-sidebar,
-.dash-header,
-.dashboard.workspace-studio .dash-header,
-.admin-workspace .admin-topbar,
-.dash-panel,
-.dashboard.workspace-studio .dash-panel,
-.dashboard.workspace-studio.dashboard-dark .dash-panel,
-.admin-workspace .admin-panel,
-.dash-stat,
-.dashboard.workspace-studio .dash-stat,
-.dashboard.workspace-studio.dashboard-dark .dash-stat,
-.admin-workspace .admin-metric,
-.studio-card,
-.studio-dialog,
-.workspace-list-item,
-.dash-project-card {
-  background: var(--wine-black-soft) !important;
-  border-color: var(--elegant-border) !important;
-  color: var(--ash-grey-light) !important;
-  box-shadow: var(--ui-shadow) !important;
-  transition: transform 0.25s var(--elegant-ease), border-color 0.25s var(--elegant-ease), box-shadow 0.25s var(--elegant-ease), background-color 0.25s var(--elegant-ease);
-}
-
-.dash-stat:hover,
-.dash-project-card:hover,
-.studio-card:hover,
-.admin-workspace .admin-metric:hover {
-  border-color: var(--elegant-border-strong) !important;
-  box-shadow: var(--ui-shadow-hover) !important;
-  transform: translateY(-2px);
-}
-
-.dash-sidebar,
-.dash-header,
-.admin-workspace .dash-sidebar,
-.admin-workspace .admin-topbar {
-  background: rgba(9, 13, 22, 0.88) !important;
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-}
-
-.dash-nav-item,
-.admin-workspace .admin-nav-item,
-.dash-page-heading p,
-.dash-panel-heading p,
-.dash-stat > p,
-.dash-muted,
-.workspace-muted,
-.dash-breadcrumb,
-.dash-breadcrumb > span,
-.dash-breadcrumb > svg,
-.dash-program,
-.dash-sync,
-.dash-heading-date,
-.dash-empty p,
-.dash-project-card > p,
-.dash-user-copy small {
-  color: var(--ash-grey) !important;
-}
-
-.dash-nav-item,
-.admin-workspace .admin-nav-item {
-  transition: color 0.2s var(--elegant-ease), background-color 0.2s var(--elegant-ease), transform 0.2s var(--elegant-ease);
-}
-
-.dash-nav-item:hover,
-.admin-workspace .admin-nav-item:hover {
-  color: var(--ash-grey-light) !important;
-  background: rgba(148, 163, 184, 0.08) !important;
-}
-
-.dash-nav-item.active,
-.admin-workspace .admin-nav-item.active,
-.dash-create-button,
-.dash-sidebar-help,
-.dash-brand-mark,
-.dash-sync,
-.dash-institution,
-.dash-icon-button {
-  color: var(--ash-grey-light) !important;
-  background: var(--elegant-indigo-soft) !important;
-  border-color: rgba(129, 140, 248, 0.34) !important;
-}
-
-.dash-nav-item.active,
-.admin-workspace .admin-nav-item.active {
-  color: #ffffff !important;
-  box-shadow: inset 3px 0 var(--wine-red-bright), 0 6px 18px rgba(2, 6, 23, 0.35) !important;
-}
-
-.dash-button,
-.dash-icon-button,
-.dash-command-trigger,
-.dash-institution,
-.studio-tabs,
-.dash-status,
-.workspace-option,
-.workspace-options button,
-.admin-control-form input,
-.admin-control-form textarea,
-.admin-control-form select,
-.dashboard input,
-.dashboard textarea,
-.dashboard select,
-.workspace-gate input {
-  color: var(--ash-grey-light) !important;
-  background: var(--elegant-elevated) !important;
-  border-color: var(--elegant-border) !important;
-  transition: border-color 0.2s var(--elegant-ease), background-color 0.2s var(--elegant-ease), box-shadow 0.2s var(--elegant-ease), transform 0.2s var(--elegant-ease);
-}
-
-.dash-button-primary,
-.auth-submit,
-.site-button,
-.home-button-primary,
-.dash-create-button > span {
-  color: #ffffff !important;
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
-  border-color: rgba(129, 140, 248, 0.6) !important;
-  box-shadow: 0 10px 26px -6px rgba(99, 102, 241, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-  transition: transform 0.2s var(--elegant-ease), box-shadow 0.2s var(--elegant-ease), filter 0.2s var(--elegant-ease) !important;
-}
-
-.dash-button-primary:hover,
-.auth-submit:hover,
-.site-button:hover,
-.home-button-primary:hover {
-  background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%) !important;
-  border-color: #a5b4fc !important;
-  box-shadow: 0 14px 32px -6px rgba(99, 102, 241, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
-  transform: translateY(-1px);
-}
-
-.dash-button:not(.dash-button-primary),
-.dash-icon-button,
-.dash-command-trigger,
-.site-button-secondary,
-.home-button,
-.home-button-plain {
-  color: var(--ash-grey-light) !important;
-  background: rgba(22, 30, 49, 0.72) !important;
-  border-color: var(--elegant-border) !important;
-}
-
-.dash-button:not(.dash-button-primary):hover,
-.dash-icon-button:hover,
-.dash-command-trigger:hover,
-.site-button-secondary:hover,
-.home-button:hover {
-  background: rgba(30, 41, 59, 0.92) !important;
-  border-color: var(--elegant-border-strong) !important;
-}
-
-.dash-progress,
-.dash-completion-ring,
-.dash-ring-track,
-.github-progress,
-.workspace-progress {
-  background: rgba(148, 163, 184, 0.14) !important;
-}
-
-.dash-progress span,
-.dash-ring-value,
-.dash-completion-ring::before,
-.github-progress > span,
-.workspace-progress > span,
-.github-intensity-4,
-.dash-stat-line {
-  background: linear-gradient(90deg, #6366f1, #818cf8) !important;
-  stroke: var(--wine-red-bright) !important;
-}
-
-.github-intensity-1 { background: rgba(99, 102, 241, 0.24) !important; }
-.github-intensity-2 { background: rgba(99, 102, 241, 0.48) !important; }
-.github-intensity-3 { background: rgba(129, 140, 248, 0.74) !important; }
-.github-intensity-4 { background: #a5b4fc !important; }
-
-.dash-status.is-complete,
-.dash-status.is-incomplete,
-.dash-status.is-inactive,
-.workspace-options button.selected,
-.studio-tabs > button[aria-selected="true"] {
-  color: #e0e7ff !important;
-  background: var(--elegant-indigo-soft) !important;
-  border-color: var(--elegant-border-strong) !important;
-}
-
-.dash-overdue,
-.workspace-danger,
-.workspace-removed,
-.dash-alert-error,
-.auth-feedback-error {
-  color: #fecdd3 !important;
-  border-color: rgba(244, 63, 94, 0.45) !important;
-  background: rgba(159, 18, 57, 0.26) !important;
-}
-
-/* Public site and auth surfaces */
-.auth-studio,
-.auth-form-shell,
-.auth-interface,
-.workspace-gate-card {
-  background: var(--wine-black) !important;
-  color: var(--ash-grey-light) !important;
-  border-color: var(--elegant-border) !important;
-  color-scheme: dark;
-}
-
-.auth-showcase,
-.auth-form-shell {
-  background:
-    radial-gradient(ellipse 65% 55% at 50% 70%, rgba(99, 102, 241, 0.16), transparent 60%),
-    radial-gradient(ellipse 40% 35% at 10% 15%, rgba(212, 175, 122, 0.08), transparent 55%),
-    var(--wine-black) !important;
-}
-
-.auth-card,
-.auth-mode-tabs,
-.auth-role-grid button,
-.auth-login-hint,
-.auth-success ol,
-.auth-recovery .workspace-gate-card,
-.site-header,
-.site-product-card,
-.site-feature-grid article,
-.site-faq,
-.site-footer,
-.home-header,
-.home-preview,
-.home-feature,
-.home-stack-card,
-.home-start,
-.home-journey-center,
-.home-team-card,
-.home-faq details {
-  background: var(--wine-black-soft) !important;
-  border-color: var(--elegant-border) !important;
-  color: var(--ash-grey-light) !important;
-  box-shadow: var(--ui-shadow) !important;
-}
-
-.site-header,
-.home-header {
-  background: rgba(9, 13, 22, 0.78) !important;
+html .site-header,
+html .home-page .home-header {
+  background: rgba(14, 8, 23, 0.82) !important;
+  border-bottom: 1px solid var(--pl-border) !important;
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
 }
 
-.site-product-card,
-.site-feature-grid article,
-.home-feature,
-.home-stack-card,
-.home-team-card {
-  transition: transform 0.28s var(--elegant-ease), border-color 0.28s var(--elegant-ease), box-shadow 0.28s var(--elegant-ease);
+html .site-nav button,
+html .site-link-button,
+html .site-mobile-nav button {
+  color: var(--pl-muted) !important;
+  transition: color 0.2s var(--pl-ease), background-color 0.2s var(--pl-ease);
 }
 
-.site-feature-grid article:hover,
-.home-feature:hover,
-.home-stack-card:hover,
-.home-team-card:hover {
-  border-color: var(--elegant-border-strong) !important;
+html .site-nav button:hover,
+html .site-link-button:hover,
+html .site-mobile-nav button:hover {
+  color: var(--pl-text) !important;
+  background: rgba(192, 132, 252, 0.12) !important;
+}
+
+html .site-menu-button,
+html .site-mobile-nav {
+  background: var(--pl-surface) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+}
+
+html .site-kicker,
+html .home-page .home-eyebrow {
+  color: var(--pl-pink-bright) !important;
+}
+
+html .site-kicker-dot,
+html .home-page .home-live-dot {
+  background: linear-gradient(135deg, var(--pl-pink), var(--pl-blue-bright)) !important;
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.65) !important;
+}
+
+html .site-hero h1,
+html .site-section-heading h2,
+html .site-cta h2,
+html .home-page .home-section-heading h2,
+html .home-page .home-automation-copy h2,
+html .home-page .home-audience-copy h3 {
+  color: var(--pl-text) !important;
+}
+
+html .site-hero h1 em,
+html .site-section-heading h2 em,
+html .site-cta h2 em,
+html .home-page .home-section-heading h2 > span,
+html .home-page .home-automation-copy h2 > span {
+  background: var(--pl-gradient-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--pl-pink-bright);
+}
+
+html .site-hero-copy > p,
+html .site-proof,
+html .site-section-heading p,
+html .site-feature-grid p,
+html .site-footer p,
+html .site-footer-links button,
+html .home-page .home-section-heading > p,
+html .home-page .home-automation-copy > p,
+html .home-page .home-team-intro > p,
+html .home-page .home-team-description,
+html .home-page .home-team-footer,
+html .home-page .home-audience-copy > p,
+html .home-page .home-audience-access,
+html .home-page .home-demo-note,
+html .home-page .home-flow-status,
+html .home-page .home-flow-result-note,
+html .home-page .home-flow-empty > p,
+html .home-page .home-flow-document p {
+  color: var(--pl-muted) !important;
+}
+
+html .site-proof svg,
+html .home-page .home-audience-copy li > svg {
+  color: var(--pl-blue-glow) !important;
+}
+
+html .site-product-card,
+html .site-feature-grid article,
+html .home-page .home-automation-panel,
+html .home-page .home-audience-panel,
+html .home-page .home-team-card,
+html .site-faq details {
+  background: linear-gradient(150deg, rgba(31, 19, 51, 0.92), rgba(22, 13, 36, 0.96)) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+  box-shadow: var(--ui-shadow) !important;
+}
+
+html .site-feature-grid article,
+html .home-page .home-team-card,
+html .site-product-card {
+  transition: transform 0.28s var(--pl-ease), border-color 0.28s var(--pl-ease), box-shadow 0.28s var(--pl-ease) !important;
+}
+
+html .site-feature-grid article:hover,
+html .home-page .home-team-card:hover {
+  border-color: var(--pl-border-strong) !important;
   box-shadow: var(--ui-shadow-hover) !important;
   transform: translateY(-3px);
 }
 
-.site-product-top {
-  background: rgba(9, 13, 22, 0.65) !important;
-  border-color: var(--elegant-border) !important;
+html .site-product-top,
+html .home-page .home-automation-chrome {
+  background: rgba(14, 8, 23, 0.78) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-muted) !important;
 }
 
-.site-product-grid article {
-  background: rgba(22, 30, 49, 0.65) !important;
-  border-color: var(--elegant-border) !important;
+html .site-product-top > span:first-child i:nth-child(1) { background: var(--pl-burgundy-bright) !important; }
+html .site-product-top > span:first-child i:nth-child(2) { background: var(--pl-pink) !important; }
+html .site-product-top > span:first-child i:nth-child(3) { background: var(--pl-blue-bright) !important; }
+
+html .site-status {
+  color: var(--pl-blue-glow) !important;
 }
 
-.auth-form input,
-.auth-role-grid button,
-.site-search input,
-.dashboard input,
-.dashboard textarea,
-.dashboard select,
-.admin-control-form input,
-.admin-control-form textarea,
-.admin-control-form select,
-.dash-command-trigger {
-  color: var(--ash-grey-light) !important;
-  background: var(--elegant-elevated) !important;
-  border-color: var(--elegant-border) !important;
+html .site-status > span {
+  background: var(--pl-blue-bright) !important;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
 }
 
-.auth-form input:focus,
-.site-search input:focus,
-.dashboard input:focus,
-.dashboard textarea:focus,
-.dashboard select:focus {
-  border-color: var(--wine-red-bright) !important;
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22) !important;
+html .site-product-heading > svg,
+html .site-product-grid article svg,
+html .site-product-note svg,
+html .site-product-note button,
+html .site-feature-grid a {
+  color: var(--pl-pink-bright) !important;
+}
+
+html .site-product-grid article {
+  background: rgba(31, 19, 51, 0.62) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .site-product-grid article span {
+  color: var(--pl-muted) !important;
+}
+
+html .site-product-grid article strong {
+  color: var(--pl-text) !important;
+}
+
+html .site-product-note {
+  border-color: var(--pl-border) !important;
+  color: var(--pl-muted) !important;
+}
+
+html .site-section-muted {
+  background:
+    radial-gradient(ellipse 70% 55% at 85% 15%, rgba(236, 72, 153, 0.1), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 15% 90%, rgba(37, 99, 235, 0.12), transparent 58%),
+    linear-gradient(180deg, #1b0a20 0%, #240c24 55%, #170a23 100%) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .site-section-dark {
+  background:
+    radial-gradient(ellipse 65% 50% at 20% 20%, rgba(37, 99, 235, 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(157, 34, 78, 0.16), transparent 58%),
+    #0b0615 !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .site-feature-icon {
+  color: var(--pl-blue-light) !important;
+  background: var(--pl-blue-soft) !important;
+  border: 1px solid var(--pl-border-blue) !important;
+}
+
+html .site-feature-icon-teal {
+  color: var(--pl-pink-light) !important;
+  background: var(--pl-pink-soft) !important;
+  border: 1px solid var(--pl-border-strong) !important;
+}
+
+html .site-feature-icon-violet {
+  color: #f5d0fe !important;
+  background: var(--pl-burgundy-soft) !important;
+  border: 1px solid rgba(157, 34, 78, 0.5) !important;
+}
+
+html .site-steps,
+html .site-steps article {
+  border-color: var(--pl-border) !important;
+}
+
+html .site-steps article > span {
+  color: var(--pl-pink-bright) !important;
+}
+
+html .site-steps article > svg {
+  color: var(--pl-blue-glow) !important;
+}
+
+html .site-steps h3 {
+  color: var(--pl-text) !important;
+}
+
+html .site-steps p {
+  color: var(--pl-muted) !important;
+}
+
+/* Home Automation & Audience sections (override lazy-loaded home-next.css cleanly) */
+html .home-page.home-next .home-automation {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 35%, rgba(236, 72, 153, 0.1), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 20% 75%, rgba(37, 99, 235, 0.1), transparent 60%),
+    var(--pl-bg) !important;
+}
+
+html .home-page.home-next .home-audience {
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 25%, rgba(157, 34, 78, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 88% 80%, rgba(37, 99, 235, 0.12), transparent 58%),
+    #120920 !important;
+}
+
+html .home-page.home-next .home-flow-options button {
+  color: var(--pl-muted) !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+html .home-page.home-next .home-flow-options button[aria-pressed="true"] {
+  color: var(--pl-text) !important;
+  background: linear-gradient(105deg, rgba(236, 72, 153, 0.16), rgba(37, 99, 235, 0.12)) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+html .home-page.home-next .home-flow-option-icon,
+html .home-page.home-next .home-flow-source-icon {
+  color: var(--pl-pink-bright) !important;
+  background: var(--pl-pink-soft) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+html .home-page.home-next .home-flow-options button > svg,
+html .home-page.home-next .home-automation-chrome .is-running,
+html .home-page.home-next .home-flow-result-heading {
+  color: var(--pl-pink-bright) !important;
+}
+
+html .home-page.home-next .home-flow-source {
+  background: rgba(14, 8, 23, 0.65) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .home-page.home-next .home-flow-pipeline li > span {
+  background: var(--pl-elevated) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-muted) !important;
+}
+
+html .home-page.home-next .home-flow-pipeline li:not(:last-child)::after {
+  background: var(--pl-border) !important;
+}
+
+html .home-page.home-next .home-flow-pipeline .is-done > span,
+html .home-page.home-next .home-flow-pipeline .is-active > span {
+  color: #ffffff !important;
+  border-color: var(--pl-pink) !important;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.35), rgba(37, 99, 235, 0.32)) !important;
+  box-shadow: 0 0 18px rgba(236, 72, 153, 0.25) !important;
+}
+
+html .home-page.home-next .home-flow-pipeline .is-done::after {
+  background: linear-gradient(90deg, var(--pl-pink), var(--pl-blue-bright)) !important;
+}
+
+html .home-page.home-next .home-flow-result {
+  background: rgba(11, 6, 20, 0.78) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .home-page.home-next .home-flow-result.is-complete {
+  border-color: var(--pl-border-strong) !important;
+}
+
+html .home-page.home-next .home-flow-metrics > div:nth-child(1) strong { color: var(--pl-pink-bright) !important; }
+html .home-page.home-next .home-flow-metrics > div:nth-child(2) strong { color: var(--pl-blue-glow) !important; }
+html .home-page.home-next .home-flow-metrics > div:nth-child(3) strong { color: var(--pl-lavender) !important; }
+
+html .home-page.home-next .home-flow-empty > span,
+html .home-page.home-next .home-flow-document > span {
+  color: var(--pl-blue-glow) !important;
+  border-color: var(--pl-border-blue) !important;
+  background: var(--pl-blue-soft) !important;
+}
+
+html .home-page.home-next .home-flow-document small,
+html .home-page.home-next .home-flow-deadlines svg {
+  color: var(--pl-pink-bright) !important;
+}
+
+html .home-page.home-next .home-audience-switch {
+  background: rgba(14, 8, 23, 0.72) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .home-page.home-next .home-audience-switch button {
+  color: var(--pl-muted) !important;
+}
+
+html .home-page.home-next .home-audience-switch button[aria-pressed="true"] {
+  color: #ffffff !important;
+  border-color: var(--pl-border-strong) !important;
+  background: linear-gradient(135deg, rgba(157, 34, 78, 0.4), rgba(37, 99, 235, 0.3)) !important;
+}
+
+html .home-page.home-next .home-audience-copy li {
+  color: var(--pl-text) !important;
+}
+
+html .home-page.home-next .home-audience-scene {
+  --scene-accent: var(--pl-pink-bright);
+  border-color: var(--pl-border) !important;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(236, 72, 153, 0.16), transparent 72%),
+    #140924 !important;
+}
+
+html .home-page.home-next .home-audience-scene-faculty {
+  --scene-accent: var(--pl-blue-glow);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(59, 130, 246, 0.18), transparent 72%),
+    #110b29 !important;
+}
+
+html .home-page.home-next .home-audience-scene-college {
+  --scene-accent: var(--pl-lavender);
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(157, 34, 78, 0.22), transparent 72%),
+    #1c0920 !important;
+}
+
+html .home-page.home-next .home-audience-scene-steps > div {
+  background: rgba(14, 8, 23, 0.62) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .home-page.home-next .home-audience-scene-steps strong {
+  color: var(--pl-text) !important;
+}
+
+html .home-page.home-next .home-team-portrait::after {
+  background: linear-gradient(180deg, rgba(14, 8, 23, 0.08), transparent 36%, rgba(14, 8, 23, 0.42) 58%, rgba(14, 8, 23, 0.94) 100%) !important;
+}
+
+html .home-page.home-next .home-team-badge {
+  background: rgba(14, 8, 23, 0.72) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+}
+
+html .home-page.home-next .home-team-card-caption > span {
+  color: var(--pl-pink-bright) !important;
+}
+
+html .home-page.home-next .home-team-description {
+  border-color: var(--pl-border) !important;
+}
+
+html .home-page.home-next .home-team-controls button {
+  background: var(--pl-elevated) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+}
+
+html .home-page.home-next .home-team-controls button:hover:not(:disabled) {
+  border-color: var(--pl-pink-bright) !important;
+  color: var(--pl-pink-light) !important;
+}
+
+/* FAQ: keep outer .site-faq transparent so individual <details> cards render cleanly */
+html .site-faq {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  display: grid;
+  gap: 10px;
+}
+
+html .site-faq details {
+  border: 1px solid var(--pl-border) !important;
+  border-radius: 14px !important;
+  padding: 0 22px !important;
+  overflow: hidden;
+}
+
+html .site-faq details[open] {
+  border-color: var(--pl-border-strong) !important;
+  box-shadow: var(--ui-shadow-hover) !important;
+}
+
+html .site-faq summary {
+  color: var(--pl-text) !important;
+}
+
+html .site-faq summary svg {
+  color: var(--pl-pink-bright) !important;
+  transition: transform 0.22s var(--pl-ease);
+}
+
+html .site-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+html .site-faq p {
+  color: var(--pl-muted) !important;
+}
+
+html .site-search input {
+  color: var(--pl-text) !important;
+  background: var(--pl-elevated) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .site-search input:focus {
+  border-color: var(--pl-pink-bright) !important;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2), 0 0 0 1px var(--pl-blue-bright) !important;
   outline: none !important;
 }
 
-.auth-mode-tabs button[aria-pressed="true"],
-.auth-role-grid button[aria-pressed="true"],
-.home-flow-options button[aria-pressed="true"],
-.studio-tabs > button[aria-selected="true"] {
-  color: #ffffff !important;
-  background: var(--elegant-indigo-soft) !important;
-  border-color: var(--wine-red-bright) !important;
-}
-
-.auth-eyebrow,
-.auth-card-heading > p,
-.auth-showcase-copy > p,
-.auth-showcase-bottom,
-.auth-form-footer,
-.auth-universe-caption,
-.auth-login-hint,
-.site-kicker,
-.site-proof,
-.site-section-heading p,
-.site-feature-grid p,
-.site-footer p,
-.site-footer-links button,
-.home-section-heading > p,
-.home-feature p,
-.home-faq p,
-.home-preview-footer,
-.home-muted,
-.dash-muted {
-  color: var(--ash-grey) !important;
-}
-
-.auth-showcase h2 span,
-.auth-universe-core,
-.site-kicker,
-.site-kicker-dot,
-.site-hero h1 em,
-.site-section-heading h2 em,
-.site-cta h2 em,
-.home-hero h1 > span,
-.home-section-heading h2,
-.dash-eyebrow,
-.github-eyebrow,
-.dash-text-link {
-  color: var(--wine-red-bright) !important;
-}
-
-.site-kicker-dot {
-  background: var(--elegant-gold) !important;
-  box-shadow: 0 0 10px rgba(212, 175, 122, 0.6);
-}
-
-.site-section-muted,
-.site-cta,
-.site-steps,
-.home-page.home-crystalline,
-.home-page.home-next,
-.home-section {
+html .site-cta {
   background:
-    radial-gradient(ellipse 70% 50% at 85% 15%, rgba(99, 102, 241, 0.08), transparent 60%),
-    var(--wine-red) !important;
-  color: var(--ash-grey-light) !important;
-  border-color: var(--elegant-border) !important;
+    radial-gradient(ellipse 60% 60% at 15% 50%, rgba(157, 34, 78, 0.32), transparent 62%),
+    radial-gradient(ellipse 55% 60% at 88% 50%, rgba(37, 99, 235, 0.26), transparent 60%),
+    linear-gradient(135deg, #240b20 0%, #170d2c 55%, #111535 100%) !important;
+  border-top: 1px solid var(--pl-border) !important;
+  border-bottom: 1px solid var(--pl-border) !important;
 }
 
-.site-section-dark {
-  background: var(--wine-black) !important;
-  color: var(--ash-grey-light) !important;
-  border-color: var(--elegant-border) !important;
+html .site-footer {
+  background: var(--pl-bg-deep) !important;
+  border-top: 1px solid var(--pl-border) !important;
+  color: var(--pl-muted) !important;
 }
 
-.site-steps article {
-  border-color: var(--elegant-border) !important;
+html .site-footer-links button:hover {
+  color: var(--pl-pink-bright) !important;
 }
 
-.site-steps article > span {
-  color: var(--elegant-gold) !important;
+html .site-footer small {
+  border-color: var(--pl-border) !important;
+  color: var(--pl-subtle) !important;
 }
 
-.site-feature-icon,
-.site-feature-icon-teal,
-.site-feature-icon-violet,
-.auth-universe-core,
-.auth-success-icon {
-  color: #e0e7ff !important;
-  background: var(--elegant-indigo-soft) !important;
-  border-color: var(--elegant-border-strong) !important;
+/* ==========================================================================
+   Shared Buttons (high specificity so lazy home.css / nebula.css / crystalline-ui.css never override)
+   ========================================================================== */
+
+html .dash-button-primary,
+html .auth-studio .auth-submit,
+html .site-home .site-button,
+html .home-page .home-button-primary,
+html .dashboard.workspace-studio .dash-button-primary,
+html .dashboard.workspace-studio.dashboard-dark .dash-button-primary,
+html .admin-workspace .dash-button-primary,
+html .auth-recovery .dash-button-primary,
+html .dash-create-button > span {
+  color: #ffffff !important;
+  background: var(--pl-gradient-brand) !important;
+  border-color: rgba(244, 114, 182, 0.52) !important;
+  box-shadow: 0 10px 28px -6px rgba(236, 72, 153, 0.36), 0 6px 18px -6px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  transition: transform 0.2s var(--pl-ease), box-shadow 0.2s var(--pl-ease), filter 0.2s var(--pl-ease) !important;
 }
 
-.site-feature-icon-violet {
-  color: var(--elegant-gold) !important;
-  background: var(--elegant-gold-soft) !important;
-  border-color: rgba(212, 175, 122, 0.34) !important;
+html .dash-button-primary:hover,
+html .auth-studio .auth-submit:hover,
+html .site-home .site-button:hover,
+html .home-page .home-button-primary:hover,
+html .dashboard.workspace-studio .dash-button-primary:hover,
+html .dashboard.workspace-studio.dashboard-dark .dash-button-primary:hover,
+html .admin-workspace .dash-button-primary:hover,
+html .auth-recovery .dash-button-primary:hover {
+  color: #ffffff !important;
+  background: var(--pl-gradient-brand-hover) !important;
+  border-color: rgba(249, 168, 212, 0.72) !important;
+  box-shadow: 0 14px 34px -6px rgba(236, 72, 153, 0.5), 0 8px 22px -6px rgba(59, 130, 246, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-1px);
 }
 
-@media (max-width: 800px) {
-  .auth-showcase { display: none !important; }
-  .auth-form-shell { min-height: 100dvh; }
+html .dash-button:not(.dash-button-primary),
+html .site-home .site-button-secondary,
+html .home-page .home-button:not(.home-button-primary),
+html .home-page .home-button-plain,
+html .admin-workspace .admin-button {
+  color: var(--pl-text) !important;
+  background: rgba(31, 19, 51, 0.8) !important;
+  border-color: var(--pl-border) !important;
 }
 
-/* Repository Hub: owner-connected GitHub repositories */
+html .dash-button:not(.dash-button-primary):hover,
+html .site-home .site-button-secondary:hover,
+html .home-page .home-button:not(.home-button-primary):hover,
+html .admin-workspace .admin-button:hover {
+  color: #ffffff !important;
+  background: rgba(45, 24, 72, 0.94) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+html .dash-icon-button {
+  color: var(--pl-muted) !important;
+  background: rgba(31, 19, 51, 0.55) !important;
+  border: 1px solid var(--pl-border) !important;
+  transition: color 0.2s var(--pl-ease), background-color 0.2s var(--pl-ease), border-color 0.2s var(--pl-ease);
+}
+
+html .dash-icon-button:hover {
+  color: var(--pl-pink-light) !important;
+  background: rgba(236, 72, 153, 0.16) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+/* ==========================================================================
+   Auth Interface & Recovery (.auth-studio, .auth-recovery, .workspace-gate)
+   ========================================================================== */
+
+html .auth-studio,
+html .auth-interface,
+html .workspace-gate-card {
+  background: var(--pl-bg) !important;
+  color: var(--pl-text) !important;
+  border-color: var(--pl-border) !important;
+  color-scheme: dark;
+}
+
+html .auth-studio .auth-showcase {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 72%, rgba(236, 72, 153, 0.16), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 12% 18%, rgba(37, 99, 235, 0.18), transparent 55%),
+    radial-gradient(ellipse 50% 45% at 88% 12%, rgba(157, 34, 78, 0.2), transparent 55%),
+    #0b0614 !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .auth-studio .auth-showcase-glow {
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(236, 72, 153, 0.18), transparent 55%),
+    radial-gradient(ellipse at 10% 15%, rgba(59, 130, 246, 0.16), transparent 45%) !important;
+}
+
+html .auth-studio .auth-form-shell {
+  background:
+    radial-gradient(ellipse 65% 50% at 85% 0%, rgba(37, 99, 235, 0.14), transparent 58%),
+    radial-gradient(ellipse 50% 45% at 15% 90%, rgba(157, 34, 78, 0.16), transparent 56%),
+    var(--pl-bg) !important;
+}
+
+/* Keep .auth-card clean & unboxed (it has horizontal padding: 0 in auth.css) */
+html .auth-studio .auth-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--pl-text) !important;
+}
+
+html .auth-studio .auth-card h1,
+html .auth-studio .auth-showcase h2 {
+  color: var(--pl-text) !important;
+}
+
+html .auth-studio .auth-showcase h2 span {
+  background: var(--pl-gradient-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--pl-pink-bright) !important;
+}
+
+html .auth-studio .auth-eyebrow {
+  color: var(--pl-pink-bright) !important;
+}
+
+html .auth-studio .auth-mode-tabs,
+html .auth-studio .auth-role-grid button,
+html .auth-studio .auth-login-hint,
+html .auth-studio .auth-success ol,
+html .auth-recovery .workspace-gate-card {
+  background: var(--pl-surface) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+  box-shadow: var(--ui-shadow) !important;
+}
+
+html .auth-studio .auth-mode-tabs button {
+  color: var(--pl-muted) !important;
+}
+
+html .auth-studio .auth-mode-tabs button[aria-pressed="true"],
+html .auth-studio .auth-role-grid button[aria-pressed="true"] {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.24), rgba(37, 99, 235, 0.22)) !important;
+  border-color: var(--pl-pink-bright) !important;
+}
+
+html .auth-studio .auth-form label,
+html .auth-studio .auth-role-field > span {
+  color: var(--pl-text) !important;
+}
+
+html .auth-studio .auth-form input:not([type="checkbox"]),
+html .auth-recovery input {
+  color: var(--pl-text) !important;
+  background: var(--pl-elevated) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .auth-studio .auth-form input:not([type="checkbox"]):focus,
+html .auth-recovery input:focus {
+  border-color: var(--pl-pink-bright) !important;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2), 0 0 0 1px var(--pl-blue-bright) !important;
+  outline: none !important;
+}
+
+html .auth-studio .auth-form input::placeholder,
+html .auth-studio .auth-card-heading > p,
+html .auth-studio .auth-showcase-copy > p,
+html .auth-studio .auth-showcase-bottom,
+html .auth-studio .auth-showcase-bottom button,
+html .auth-studio .auth-form-footer,
+html .auth-studio .auth-form-footer > span:last-child,
+html .auth-studio .auth-universe-caption,
+html .auth-studio .auth-login-hint,
+html .auth-studio .auth-back,
+html .auth-studio .auth-topbar > span,
+html .auth-studio .auth-input-wrap > svg,
+html .auth-studio .auth-input-wrap > button,
+html .auth-studio .auth-form .auth-check,
+html .auth-studio .auth-success > small {
+  color: var(--pl-muted) !important;
+}
+
+html .auth-studio .auth-topbar,
+html .auth-studio .auth-form-footer {
+  border-color: var(--pl-border) !important;
+}
+
+html .auth-studio .auth-password-label button,
+html .auth-studio a {
+  color: var(--pl-pink-bright) !important;
+}
+
+html .auth-studio .auth-check input {
+  accent-color: var(--pl-pink) !important;
+}
+
+html .auth-studio .auth-universe > i {
+  border-color: rgba(236, 72, 153, 0.28) !important;
+}
+
+html .auth-studio .auth-universe > i::after {
+  background: var(--pl-pink-bright) !important;
+  box-shadow: 0 0 14px var(--pl-pink) !important;
+}
+
+html .auth-studio .auth-universe > i:nth-child(2) {
+  border-color: rgba(59, 130, 246, 0.25) !important;
+}
+
+html .auth-studio .auth-universe > i:nth-child(3) {
+  border-color: rgba(157, 34, 78, 0.3) !important;
+}
+
+html .auth-studio .auth-universe-core,
+html .auth-studio .auth-success-icon,
+html .auth-recovery .auth-recovery-icon {
+  color: var(--pl-pink-light) !important;
+  background: linear-gradient(135deg, rgba(157, 34, 78, 0.38), rgba(37, 99, 235, 0.32)) !important;
+  border-color: var(--pl-border-strong) !important;
+  box-shadow: 0 0 60px rgba(236, 72, 153, 0.18) !important;
+}
+
+html .auth-studio .auth-universe-node {
+  color: var(--pl-blue-light) !important;
+  background: var(--pl-elevated) !important;
+  border-color: var(--pl-border-blue) !important;
+}
+
+html .auth-studio .auth-universe-team {
+  color: var(--pl-pink-light) !important;
+  background: #2b1230 !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+html .auth-studio .auth-universe-caption > span:first-child {
+  background: var(--pl-pink-bright) !important;
+}
+
+html .auth-studio .auth-idea-draft {
+  color: var(--pl-blue-light) !important;
+  background: var(--pl-blue-soft) !important;
+  border-color: var(--pl-border-blue) !important;
+}
+
+html .auth-studio .auth-idea-draft span {
+  color: var(--pl-text) !important;
+}
+
+html .auth-studio .auth-idea-draft small {
+  color: var(--pl-muted) !important;
+}
+
+html .auth-studio .auth-success li {
+  color: var(--pl-text) !important;
+}
+
+html .auth-studio .auth-success li > span {
+  color: var(--pl-pink-light) !important;
+  border-color: var(--pl-border-strong) !important;
+  background: var(--pl-pink-soft) !important;
+}
+
+html .auth-studio .auth-feedback:not(.auth-feedback-error),
+html .auth-recovery .auth-feedback:not(.auth-feedback-error) {
+  color: var(--pl-blue-light) !important;
+  background: var(--pl-blue-soft) !important;
+  border-color: var(--pl-border-blue) !important;
+}
+
+html .auth-recovery {
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 40%, rgba(236, 72, 153, 0.14), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 80% 15%, rgba(37, 99, 235, 0.14), transparent 55%),
+    var(--pl-bg) !important;
+}
+
+html .auth-recovery .auth-password-checks {
+  color: var(--pl-muted) !important;
+}
+
+html .auth-recovery .auth-password-checks .is-met {
+  color: var(--pl-pink-bright) !important;
+}
+
+/* ==========================================================================
+   Authenticated Dashboard & Admin Workspace (Dark Mode Default)
+   ========================================================================== */
+
+html .dashboard.workspace-studio.dashboard-dark,
+html .admin-workspace {
+  --dash-bg: #11091d;
+  --dash-card: var(--pl-surface);
+  --dash-text: var(--pl-text);
+  --dash-muted: var(--pl-muted);
+  --dash-border: var(--pl-border);
+  --dash-brand: var(--pl-pink-bright);
+  --dash-brand-strong: var(--pl-pink-light);
+  --dash-brand-soft: var(--pl-pink-soft);
+  --dash-violet: var(--pl-blue-glow);
+  --dash-shadow: var(--ui-shadow);
+  --admin-accent: var(--pl-pink-bright);
+  --admin-violet: var(--pl-lavender);
+  --admin-cyan: var(--pl-blue-glow);
+  color: var(--pl-text) !important;
+  background: #11091d !important;
+  color-scheme: dark;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-shell,
+html .admin-workspace .dash-shell,
+html .dashboard.workspace-studio.dashboard-dark .dash-main,
+html .admin-workspace .admin-main {
+  background:
+    radial-gradient(ellipse 65% 45% at 96% 0%, rgba(37, 99, 235, 0.16), transparent 58%),
+    radial-gradient(ellipse 50% 40% at 8% 100%, rgba(157, 34, 78, 0.2), transparent 58%),
+    #11091d !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-sidebar,
+html .dashboard.workspace-studio.dashboard-dark .dash-header,
+html .admin-workspace .admin-sidebar,
+html .admin-workspace .dash-sidebar,
+html .admin-workspace .admin-topbar {
+  background: rgba(14, 8, 23, 0.9) !important;
+  border-color: var(--pl-border) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-brand,
+html .dashboard.workspace-studio.dashboard-dark .dash-panel-heading,
+html .admin-workspace .admin-brand,
+html .admin-workspace .admin-sidebar-bottom,
+html .admin-workspace .admin-panel-heading,
+html .admin-workspace .admin-table-row,
+html .admin-workspace .admin-directory-row,
+html .admin-workspace .admin-activity-table > button,
+html .admin-workspace .admin-provider-row,
+html .admin-workspace .admin-user-row,
+html .admin-workspace .admin-activity-row,
+html .admin-workspace .admin-risk-row {
+  border-color: var(--pl-border) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-panel,
+html .dashboard.workspace-studio.dashboard-dark .dash-stat,
+html .dashboard.workspace-studio.dashboard-dark .dash-project-card,
+html .dashboard.workspace-studio.dashboard-dark .studio-card,
+html .dashboard.workspace-studio.dashboard-dark .studio-security-card,
+html .dashboard.workspace-studio.dashboard-dark .studio-dialog,
+html .dashboard.workspace-studio.dashboard-dark .dash-dialog,
+html .dashboard.workspace-studio.dashboard-dark .dash-command,
+html .dashboard.workspace-studio.dashboard-dark .dash-deadline-popover,
+html .admin-workspace .admin-panel,
+html .admin-workspace .admin-metric,
+html .admin-workspace .admin-account-provisioning,
+html .admin-workspace .system-summary,
+html .admin-workspace .system-health-banner,
+html .admin-workspace .student-roster-card,
+html .admin-workspace .admin-quick-links a {
+  background: linear-gradient(155deg, rgba(31, 19, 51, 0.88), rgba(22, 13, 36, 0.94)) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+  box-shadow: var(--ui-shadow) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-stat:hover,
+html .dashboard.workspace-studio.dashboard-dark .dash-project-card:hover,
+html .dashboard.workspace-studio.dashboard-dark .studio-card:hover,
+html .admin-workspace .admin-metric:hover,
+html .admin-workspace .student-roster-card:hover,
+html .admin-workspace .admin-quick-links a:hover {
+  border-color: var(--pl-border-strong) !important;
+  box-shadow: var(--ui-shadow-hover) !important;
+  transform: translateY(-2px);
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-hero,
+html .dashboard.workspace-studio.dashboard-dark .signal-today-hero,
+html .dashboard.workspace-studio.dashboard-dark .studio-section-intro,
+html .admin-workspace .admin-live-banner,
+html .admin-workspace .roster-intro {
+  background:
+    radial-gradient(ellipse 65% 70% at 88% 20%, rgba(37, 99, 235, 0.26), transparent 55%),
+    radial-gradient(ellipse 55% 65% at 12% 95%, rgba(236, 72, 153, 0.18), transparent 58%),
+    linear-gradient(130deg, #280c22 0%, #1a0f30 56%, #13193b 100%) !important;
+  border-color: var(--pl-border-strong) !important;
+  color: var(--pl-text) !important;
+  box-shadow: var(--ui-shadow) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-hero h2,
+html .dashboard.workspace-studio.dashboard-dark .dash-overview-welcome h2,
+html .dashboard.workspace-studio.dashboard-dark .dash-page-heading h1,
+html .dashboard.workspace-studio.dashboard-dark .dash-panel h2,
+html .dashboard.workspace-studio.dashboard-dark .dash-panel h3,
+html .dashboard.workspace-studio.dashboard-dark .dash-project-card h3,
+html .dashboard.workspace-studio.dashboard-dark .dash-task-copy h3,
+html .dashboard.workspace-studio.dashboard-dark .dash-stat > strong,
+html .admin-workspace .admin-page-header h2,
+html .admin-workspace .admin-metric strong {
+  color: var(--pl-text) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-hero h2 > span,
+html .dashboard.workspace-studio.dashboard-dark .dash-overview-welcome h2 > span:not(.dash-wave),
+html .dashboard.workspace-studio.dashboard-dark .dash-eyebrow,
+html .dashboard.workspace-studio.dashboard-dark .github-eyebrow,
+html .dashboard.workspace-studio.dashboard-dark .dash-text-link,
+html .admin-workspace .admin-kicker,
+html .admin-workspace .admin-topbar-name,
+html .admin-workspace .admin-panel-link,
+html .admin-workspace .admin-inline-link {
+  color: var(--pl-pink-bright) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-page-heading p,
+html .dashboard.workspace-studio.dashboard-dark .dash-panel-heading p,
+html .dashboard.workspace-studio.dashboard-dark .dash-stat > p,
+html .dashboard.workspace-studio.dashboard-dark .dash-muted,
+html .dashboard.workspace-studio.dashboard-dark .workspace-muted,
+html .dashboard.workspace-studio.dashboard-dark .dash-breadcrumb,
+html .dashboard.workspace-studio.dashboard-dark .dash-breadcrumb > span,
+html .dashboard.workspace-studio.dashboard-dark .dash-breadcrumb > svg,
+html .dashboard.workspace-studio.dashboard-dark .dash-program,
+html .dashboard.workspace-studio.dashboard-dark .dash-heading-date,
+html .dashboard.workspace-studio.dashboard-dark .dash-empty p,
+html .dashboard.workspace-studio.dashboard-dark .dash-project-card > p,
+html .dashboard.workspace-studio.dashboard-dark .dash-task-copy p,
+html .dashboard.workspace-studio.dashboard-dark .dash-user-copy small,
+html .dashboard.workspace-studio.dashboard-dark .dash-overview-welcome p,
+html .dashboard.workspace-studio.dashboard-dark .dash-overview-stats .dash-stat > p,
+html .dashboard.workspace-studio.dashboard-dark .dash-footer,
+html .admin-workspace .admin-footer,
+html .admin-workspace .admin-nav-group > span {
+  color: var(--pl-muted) !important;
+}
+
+/* Sidebar & navigation items */
+html .dashboard.workspace-studio.dashboard-dark .dash-nav-item,
+html .admin-workspace .admin-nav-item {
+  color: var(--pl-muted) !important;
+  border-color: transparent !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-nav-item:hover,
+html .admin-workspace .admin-nav-item:hover {
+  color: var(--pl-text) !important;
+  background: rgba(192, 132, 252, 0.1) !important;
+  border-color: rgba(192, 132, 252, 0.16) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-nav-item.active,
+html .admin-workspace .admin-nav-item.active {
+  color: #ffffff !important;
+  background: linear-gradient(90deg, rgba(236, 72, 153, 0.2), rgba(37, 99, 235, 0.12)) !important;
+  border-color: var(--pl-border-strong) !important;
+  box-shadow: inset 3px 0 0 var(--pl-pink-bright), 0 6px 18px rgba(7, 3, 14, 0.38) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-nav-item.active svg {
+  color: var(--pl-pink-bright) !important;
+  filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.55));
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-create-button,
+html .dashboard.workspace-studio.dashboard-dark .dash-sidebar-help,
+html .dashboard.workspace-studio.dashboard-dark .dash-brand-mark,
+html .admin-workspace .admin-sidebar-badge,
+html .admin-workspace .admin-access-label {
+  color: var(--pl-text) !important;
+  background: linear-gradient(120deg, rgba(157, 34, 78, 0.24), rgba(37, 99, 235, 0.18)) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-sidebar-help strong,
+html .admin-workspace .admin-sidebar-badge strong {
+  color: var(--pl-pink-light) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-sync,
+html .dashboard.workspace-studio.dashboard-dark .dash-context-chip,
+html .dashboard.workspace-studio.dashboard-dark .dash-header-profile,
+html .dashboard.workspace-studio.dashboard-dark .dash-overview-date,
+html .dashboard.workspace-studio.dashboard-dark .dash-institution,
+html .dashboard.workspace-studio.dashboard-dark .dash-command-trigger,
+html .dashboard.workspace-studio.dashboard-dark .dash-motion-toggle,
+html .admin-workspace .admin-nav-search {
+  color: var(--pl-text) !important;
+  background: var(--pl-elevated) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-sync i,
+html .admin-workspace .admin-nav-live,
+html .admin-workspace .admin-live-note i,
+html .admin-workspace .admin-sidebar-badge > span,
+html .admin-workspace .admin-status-online i {
+  background: var(--pl-pink-bright) !important;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18), 0 0 12px var(--pl-pink) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-header-profile small,
+html .admin-workspace .admin-status-online {
+  color: var(--pl-blue-glow) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-avatar,
+html .admin-workspace .admin-avatar {
+  color: #ffffff !important;
+  background: var(--pl-gradient-brand) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+/* Form controls inside dashboards */
+html .dashboard.workspace-studio.dashboard-dark :is(input, textarea, select),
+html .admin-workspace :is(input, textarea, select),
+html .workspace-gate input {
+  color: var(--pl-text) !important;
+  background: var(--pl-elevated) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark :is(input, textarea, select):focus,
+html .admin-workspace :is(input, textarea, select):focus {
+  border-color: var(--pl-pink-bright) !important;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18), 0 0 0 1px var(--pl-blue-bright) !important;
+  outline: none !important;
+}
+
+/* Stat cards: distinct Pink / Rich Blue / Violet / Burgundy accents */
+html .dashboard.workspace-studio.dashboard-dark .dash-stat-icon.green {
+  color: var(--pl-pink-light) !important;
+  background: var(--pl-pink-soft) !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .dash-stat-icon.blue {
+  color: var(--pl-blue-light) !important;
+  background: var(--pl-blue-soft) !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .dash-stat-icon.purple {
+  color: #e9d5ff !important;
+  background: rgba(168, 85, 247, 0.18) !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .dash-stat-icon.amber {
+  color: var(--pl-danger) !important;
+  background: var(--pl-burgundy-soft) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-stat-green .dash-stat-line {
+  background: linear-gradient(90deg, transparent, var(--pl-pink-bright), transparent) !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .dash-stat-blue .dash-stat-line {
+  background: linear-gradient(90deg, transparent, var(--pl-blue-glow), transparent) !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .dash-stat-purple .dash-stat-line {
+  background: linear-gradient(90deg, transparent, var(--pl-lavender), transparent) !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .dash-stat-amber .dash-stat-line {
+  background: linear-gradient(90deg, transparent, var(--pl-burgundy-bright), transparent) !important;
+}
+
+/* Progress bars, SVG rings, and completion indicators (without breaking conic-gradient) */
+html .dashboard.workspace-studio.dashboard-dark .dash-progress,
+html .dashboard.workspace-studio.dashboard-dark .workspace-bar,
+html .admin-workspace .student-roster-progress > span,
+html .admin-workspace .system-summary-progress,
+html .admin-workspace .system-health-progress {
+  background: rgba(192, 132, 252, 0.16) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-progress span,
+html .dashboard.workspace-studio.dashboard-dark .workspace-bar > span,
+html .admin-workspace .student-roster-progress i,
+html .admin-workspace .system-summary-progress i,
+html .admin-workspace .system-health-progress i,
+html .admin-workspace .admin-bar-wrap > span {
+  background: linear-gradient(90deg, var(--pl-burgundy-bright), var(--pl-pink), var(--pl-blue-bright)) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-ring-track {
+  stroke: rgba(192, 132, 252, 0.2) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-ring-value {
+  stroke: var(--pl-pink-bright) !important;
+  filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.65)) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-momentum-orbit {
+  border-color: rgba(96, 165, 250, 0.34) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-momentum-orbit > span {
+  background: var(--pl-pink-bright) !important;
+  box-shadow: 0 0 12px var(--pl-pink) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-momentum-orbit > svg {
+  color: var(--pl-blue-glow) !important;
+  background: var(--pl-elevated) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-completion-ring > div {
+  background: var(--pl-surface) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-project-icon,
+html .dashboard.workspace-studio.dashboard-dark .studio-card-icon,
+html .dashboard.workspace-studio.dashboard-dark .dash-date-tile,
+html .dashboard.workspace-studio.dashboard-dark .signal-task-icon,
+html .dashboard.workspace-studio.dashboard-dark .signal-readiness-icon,
+html .dashboard.workspace-studio.dashboard-dark .signal-notification-icon,
+html .dashboard.workspace-studio.dashboard-dark .signal-timeline-marker {
+  color: var(--pl-pink-light) !important;
+  background: linear-gradient(135deg, rgba(157, 34, 78, 0.26), rgba(37, 99, 235, 0.22)) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-date-tile b {
+  color: #ffffff !important;
+}
+
+/* Status pills & tabs */
+html .dashboard.workspace-studio.dashboard-dark .dash-status,
+html .admin-workspace .dash-status {
+  color: var(--pl-blue-light) !important;
+  background: var(--pl-blue-soft) !important;
+  border: 1px solid var(--pl-border-blue) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-status.is-complete,
+html .admin-workspace .dash-status.is-complete {
+  color: var(--pl-pink-light) !important;
+  background: var(--pl-pink-soft) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-status.is-inactive,
+html .admin-workspace .dash-status.is-inactive {
+  color: var(--pl-muted) !important;
+  background: rgba(192, 132, 252, 0.08) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .studio-tabs,
+html .admin-workspace .studio-tabs {
+  background: rgba(14, 8, 23, 0.78) !important;
+  border-color: var(--pl-border) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .studio-tabs > button,
+html .admin-workspace .studio-tabs > button {
+  color: var(--pl-muted) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .studio-tabs > button[aria-selected="true"],
+html .admin-workspace .studio-tabs > button[aria-selected="true"],
+html .dashboard.workspace-studio.dashboard-dark .workspace-options button.selected,
+html .dashboard.workspace-studio.dashboard-dark .studio-provider-tabs button[aria-selected="true"],
+html .dashboard.workspace-studio.dashboard-dark .studio-chapters button[aria-pressed="true"],
+html .dashboard.workspace-studio.dashboard-dark .dash-button[aria-pressed="true"] {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(157, 34, 78, 0.34), rgba(37, 99, 235, 0.28)) !important;
+  border-color: var(--pl-pink-bright) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .dash-alert:not(.dash-alert-error),
+html .admin-workspace .dash-alert:not(.dash-alert-error) {
+  color: var(--pl-blue-light) !important;
+  background: var(--pl-blue-soft) !important;
+  border-color: var(--pl-border-blue) !important;
+}
+
+html .dash-overdue,
+html .workspace-danger,
+html .workspace-removed,
+html .dash-alert-error,
+html .auth-feedback-error,
+html .dashboard.workspace-studio.dashboard-dark .dash-overdue,
+html .dashboard.workspace-studio.dashboard-dark .workspace-danger,
+html .dashboard.workspace-studio.dashboard-dark .workspace-removed,
+html .dashboard.workspace-studio.dashboard-dark .dash-alert-error {
+  color: var(--pl-danger) !important;
+  border-color: var(--pl-danger-border) !important;
+  background: var(--pl-danger-bg) !important;
+}
+
+/* Workspace secondary wells & code viewer */
+html .dashboard.workspace-studio.dashboard-dark :is(
+  .workspace-callout,
+  .workspace-token-form,
+  .workspace-editor,
+  .studio-inspect-form,
+  .studio-document-preview,
+  .studio-session-current,
+  .workspace-focus-stats a,
+  .workspace-health-card,
+  .workspace-board-column,
+  .signal-evidence-form,
+  .signal-timeline-card,
+  .signal-pulse-grid > div,
+  .workspace-calendar button,
+  .studio-provider-tabs button,
+  .studio-chapters button,
+  .workspace-options button
+) {
+  background: rgba(14, 8, 23, 0.72) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .workspace-calendar button.today {
+  border-color: var(--pl-blue-glow) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .workspace-calendar button.selected {
+  background: var(--pl-pink-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--pl-pink-bright) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .workspace-calendar small.calendar-event {
+  color: var(--pl-blue-light) !important;
+  background: rgba(37, 99, 235, 0.22) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .studio-code,
+html .dashboard.workspace-studio.dashboard-dark .workspace-code,
+html .admin-workspace .admin-payload pre {
+  background: #090510 !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+}
+
+/* GitHub Repository Analysis (overrides lazy-loaded github-analysis.css) */
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-card,
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-analysis-console,
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-summary > div,
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-commit-body,
+html .dashboard.workspace-studio.dashboard-dark .github-studio .intel-metric,
+html .dashboard.workspace-studio.dashboard-dark .github-studio .intel-panel,
+html .dashboard.workspace-studio.dashboard-dark .github-studio .intel-records > article {
+  background: rgba(14, 8, 23, 0.78) !important;
+  border-color: var(--pl-border) !important;
+  color: var(--pl-text) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-progress {
+  background: transparent !important;
+  color: var(--pl-pink-bright) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-intensity-0 {
+  background: rgba(192, 132, 252, 0.1) !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-intensity-1 {
+  background: #4c1430 !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-intensity-2 {
+  background: #9d224e !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-intensity-3 {
+  background: #ec4899 !important;
+}
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-intensity-4 {
+  background: #60a5fa !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-ai-badge {
+  color: var(--pl-pink-light) !important;
+  background: var(--pl-pink-soft) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+html .dashboard.workspace-studio.dashboard-dark .github-studio .github-donut > div {
+  background: var(--pl-surface) !important;
+}
+
+/* Admin Workspace icons & accents */
+html .admin-workspace .admin-live-orbit {
+  border-color: var(--pl-border-strong) !important;
+  color: var(--pl-pink-bright) !important;
+}
+html .admin-workspace .admin-live-orbit::before,
+html .admin-workspace .admin-live-orbit::after {
+  border-color: rgba(59, 130, 246, 0.35) !important;
+}
+html .admin-workspace .admin-live-orbit > span {
+  background: var(--pl-pink-bright) !important;
+  box-shadow: 0 0 14px var(--pl-pink) !important;
+}
+
+html .admin-workspace .admin-metric-icon,
+html .admin-workspace .admin-activity-icon {
+  color: var(--pl-pink-light) !important;
+  background: var(--pl-pink-soft) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+html .admin-workspace .admin-metric-blue .admin-metric-icon,
+html .admin-workspace .admin-metric-cyan .admin-metric-icon {
+  color: var(--pl-blue-light) !important;
+  background: var(--pl-blue-soft) !important;
+}
+html .admin-workspace .admin-metric-amber .admin-metric-icon {
+  color: var(--pl-danger) !important;
+  background: var(--pl-burgundy-soft) !important;
+}
+
+html .admin-workspace .admin-detail-identity {
+  background: linear-gradient(120deg, rgba(157, 34, 78, 0.25), rgba(37, 99, 235, 0.16), var(--pl-bg)) !important;
+  border-color: var(--pl-border-strong) !important;
+}
+
+/* ==========================================================================
+   Harmonious Light Mode (when user toggles Sun icon in Dashboard)
+   ========================================================================== */
+
+html .dashboard.workspace-studio:not(.dashboard-dark) {
+  --dash-bg: #f6f1fc;
+  --dash-card: #ffffff;
+  --dash-text: #221138;
+  --dash-muted: #654e82;
+  --dash-border: #e3d6f2;
+  --dash-brand: #9d224e;
+  --dash-brand-strong: #7e173d;
+  --dash-brand-soft: #fce7f3;
+  --dash-violet: #2563eb;
+  color-scheme: light;
+  color: var(--dash-text) !important;
+  background: var(--dash-bg) !important;
+}
+
+html .dashboard.workspace-studio:not(.dashboard-dark) .dash-shell {
+  background:
+    radial-gradient(ellipse 60% 45% at 95% 0%, rgba(37, 99, 235, 0.08), transparent 55%),
+    radial-gradient(ellipse 50% 45% at 10% 100%, rgba(236, 72, 153, 0.08), transparent 55%),
+    var(--dash-bg) !important;
+}
+
+html .dashboard.workspace-studio:not(.dashboard-dark) .dash-sidebar,
+html .dashboard.workspace-studio:not(.dashboard-dark) .dash-header {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: var(--dash-border) !important;
+}
+
+html .dashboard.workspace-studio:not(.dashboard-dark) .dash-nav-item {
+  color: var(--dash-muted) !important;
+}
+
+html .dashboard.workspace-studio:not(.dashboard-dark) .dash-nav-item.active {
+  color: #7e173d !important;
+  background: linear-gradient(90deg, #fce7f3, #eff6ff) !important;
+  border-color: #f9a8d4 !important;
+  box-shadow: inset 3px 0 0 #be185d !important;
+}
+
+html .dashboard.workspace-studio:not(.dashboard-dark) .dash-hero {
+  background: linear-gradient(130deg, #3b0a28 0%, #6b1839 45%, #1d4ed8 100%) !important;
+  border-color: rgba(236, 72, 153, 0.35) !important;
+  color: #ffffff !important;
+}
+
+html .dashboard.workspace-studio:not(.dashboard-dark) .dash-icon-button {
+  color: var(--dash-muted) !important;
+  background: #ffffff !important;
+  border-color: var(--dash-border) !important;
+}
+
+/* ==========================================================================
+   Repository Hub (.repository-hub)
+   ========================================================================== */
+
 .repository-hub {
   min-height: 260px;
 }
@@ -558,9 +1518,9 @@ body,
 .repository-hub-repositories {
   margin-bottom: 18px;
   padding: 22px;
-  border: 1px solid var(--elegant-border);
+  border: 1px solid var(--pl-border);
   border-radius: 14px;
-  background: var(--wine-black-soft);
+  background: linear-gradient(155deg, rgba(31, 19, 51, 0.88), rgba(22, 13, 36, 0.94));
   box-shadow: var(--ui-shadow);
 }
 
@@ -576,14 +1536,14 @@ body,
 .repository-hub-account-heading h2,
 .repository-hub-repositories-heading h2 {
   margin: 0;
-  color: var(--ash-grey-light);
+  color: var(--pl-text);
   font-size: 15px;
 }
 
 .repository-hub-account-heading p,
 .repository-hub-repositories-heading p {
   margin: 6px 0 0;
-  color: var(--ash-grey);
+  color: var(--pl-muted);
   font-size: 11px;
 }
 
@@ -597,7 +1557,7 @@ body,
 .repository-hub-token label {
   display: grid;
   gap: 8px;
-  color: var(--ash-grey);
+  color: var(--pl-muted);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.6px;
@@ -610,7 +1570,7 @@ body,
 
 .repository-hub-token-note {
   margin: 12px 0 0;
-  color: var(--ash-grey);
+  color: var(--pl-muted);
   font-size: 10px;
   line-height: 1.6;
 }
@@ -618,19 +1578,19 @@ body,
 .repository-hub input {
   width: 100%;
   height: 46px;
-  border: 1px solid var(--elegant-border);
+  border: 1px solid var(--pl-border);
   border-radius: 9px;
   padding: 0 13px;
-  color: var(--ash-grey-light);
-  background: var(--elegant-elevated);
+  color: var(--pl-text);
+  background: var(--pl-elevated);
   outline: none;
   font-size: 12px;
-  transition: border-color 0.2s var(--elegant-ease), box-shadow 0.2s var(--elegant-ease);
+  transition: border-color 0.2s var(--pl-ease), box-shadow 0.2s var(--pl-ease);
 }
 
 .repository-hub input:focus {
-  border-color: var(--wine-red-bright);
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.22);
+  border-color: var(--pl-pink-bright);
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
 }
 
 .repository-hub-repositories {
@@ -654,16 +1614,16 @@ body,
   gap: 14px;
   min-width: 0;
   padding: 13px 15px;
-  border: 1px solid var(--elegant-border);
+  border: 1px solid var(--pl-border);
   border-radius: 10px;
-  color: var(--ash-grey-light);
-  background: rgba(9, 13, 22, 0.65);
-  transition: border-color 0.2s var(--elegant-ease), background-color 0.2s var(--elegant-ease), transform 0.2s var(--elegant-ease);
+  color: var(--pl-text);
+  background: rgba(14, 8, 23, 0.72);
+  transition: border-color 0.2s var(--pl-ease), background-color 0.2s var(--pl-ease), transform 0.2s var(--pl-ease);
 }
 
 .repository-hub-repository-card:hover {
-  border-color: var(--wine-red-bright);
-  background: rgba(99, 102, 241, 0.1);
+  border-color: var(--pl-border-strong);
+  background: linear-gradient(135deg, rgba(157, 34, 78, 0.16), rgba(37, 99, 235, 0.12));
   transform: translateY(-1px);
 }
 
@@ -678,7 +1638,7 @@ body,
 }
 
 .repository-hub-repository-card span {
-  color: var(--ash-grey);
+  color: var(--pl-muted);
   font-size: 10px;
 }
 
@@ -692,7 +1652,7 @@ body,
 .repository-hub-detail-heading h2 {
   overflow-wrap: anywhere;
   margin: 0;
-  color: var(--ash-grey-light);
+  color: var(--pl-text);
   font-size: 18px;
 }
 
@@ -702,9 +1662,9 @@ body,
   gap: 12px;
   margin-top: 18px;
   padding: 32px;
-  border: 1px dashed var(--elegant-border);
+  border: 1px dashed var(--pl-border);
   border-radius: 14px;
-  color: var(--ash-grey);
+  color: var(--pl-muted);
   text-align: center;
 }
 
@@ -721,6 +1681,11 @@ body,
 .repository-hub-result {
   margin-top: 18px;
   min-width: 0;
+}
+
+@media (max-width: 800px) {
+  .auth-showcase { display: none !important; }
+  .auth-form-shell { min-height: 100dvh; }
 }
 
 @media (max-width: 700px) {
